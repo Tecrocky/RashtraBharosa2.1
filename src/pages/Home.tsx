@@ -247,14 +247,6 @@ const Home = () => {
             {/* Subtle Gradient Overlays for Seamless Blending */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-transparent to-transparent lg:hidden z-10" />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#041633] hidden lg:block z-10" />
-            
-            {/* Floating Executive Nameplate on Portrait */}
-            <div className="absolute bottom-6 left-6 right-6 lg:bottom-10 lg:left-10 z-20 space-y-1">
-              <div className="inline-block px-3.5 py-1.5 rounded-lg bg-[#041633]/85 backdrop-blur-md border border-white/15 shadow-xl">
-                <div className="font-bold text-lg lg:text-xl text-white tracking-tight uppercase">Subransu Mohanty</div>
-                <div className="text-[11px] text-brand-gold font-semibold uppercase tracking-[0.2em]">Founder, Rashtra Bharosa Group</div>
-              </div>
-            </div>
           </motion.div>
 
           {/* Right: Editorial Quote & Perspective Container */}
@@ -265,13 +257,6 @@ const Home = () => {
             transition={{ duration: 0.8 }}
             className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-16 lg:py-24 space-y-8 relative z-20 bg-[#041633]"
           >
-            <div className="inline-flex items-center gap-2.5">
-              <span className="w-6 h-[2px] bg-brand-gold"></span>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
-                Founder's Perspective & Vision
-              </span>
-            </div>
-
             <div className="space-y-6">
               <div className="text-4xl lg:text-5xl text-brand-gold font-serif leading-none select-none">“</div>
               <blockquote className="text-lg sm:text-xl lg:text-2xl text-slate-100 leading-relaxed font-light italic -mt-4 font-serif">
@@ -334,14 +319,6 @@ const Home = () => {
             transition={{ duration: 0.8 }}
             className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-16 lg:py-24 space-y-8 relative z-20 bg-[#041633] order-2 lg:order-1"
           >
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5">
-              <span className="w-6 h-[2px] bg-brand-gold"></span>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
-                Institutional Charter // Nation First
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-[1.2]">
               An Integrated Industrial Conglomerate Dedicated to <br className="hidden sm:inline" />
@@ -384,14 +361,6 @@ const Home = () => {
             {/* Subtle Gradient Overlays for Seamless Blending */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-transparent to-transparent lg:hidden z-10" />
             <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#041633] hidden lg:block z-10" />
-            
-            {/* Floating Corporate Nameplate on Headquarters Photo */}
-            <div className="absolute bottom-6 left-6 right-6 lg:bottom-10 lg:left-10 z-20 space-y-1">
-              <div className="inline-block px-3.5 py-1.5 rounded-lg bg-[#041633]/85 backdrop-blur-md border border-white/15 shadow-xl">
-                <div className="font-bold text-lg lg:text-xl text-white tracking-tight uppercase">Corporate Headquarters</div>
-                <div className="text-[11px] text-brand-gold font-semibold uppercase tracking-[0.2em]">Bhubaneswar, Odisha · Bharat</div>
-              </div>
-            </div>
           </motion.div>
 
         </div>
