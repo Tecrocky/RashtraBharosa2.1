@@ -37,6 +37,7 @@ import soilImg from "@/assets/soil.jpg";
 import miningImg from "@/assets/mining.jpg";
 import founderImg from "@/assets/leadership/group/founder-corporate.jpg";
 import founderSignImg from "@/assets/sign/founder-sign.png";
+import hqImg from "@/assets/hq.jpeg";
 import projectHospitalImg from "@/assets/projects/hospital.jpg";
 import miningHighlightImg from "@/assets/highlights/mining-highlight.jpg";
 import groupLeadersImg from "@/assets/highlights/photos/group leaders.jpeg";
@@ -322,35 +323,33 @@ const Home = () => {
       {/* =========================================================================
           03. INSTITUTIONAL OVERVIEW: WHAT IS RASHTRA BHAROSA GROUP?
           ========================================================================= */}
-      <section className="relative min-h-[80vh] py-24 lg:py-32 flex items-center justify-center bg-[hsl(var(--primary))] text-white overflow-hidden border-b border-white/10" id="overview">
-        {/* Clean Corporate Gradient Background */}
-        <div className="absolute inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#0a192f] via-[hsl(var(--primary))] to-[#061224]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,166,0,0.06)_0%,transparent_70%)]" />
-        </div>
-
-        {/* Text Directly Overlaid On Top of Fullscreen Video */}
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 text-center space-y-8">
+      <section className="relative w-full min-h-[85vh] lg:min-h-screen flex items-stretch bg-[#041633] text-white border-b border-white/10 overflow-hidden" id="overview">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-full">
+          
+          {/* Left: Editorial Overview Content Container */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-8"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-16 lg:py-24 space-y-8 relative z-20 bg-[#041633] order-2 lg:order-1"
           >
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-gold text-xs font-bold uppercase tracking-[0.25em]">
-              <span className="w-2 h-2 rounded-full bg-brand-gold" />
-              <span>Institutional Charter // Nation First</span>
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-6 h-[2px] bg-brand-gold"></span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
+                Institutional Charter // Nation First
+              </span>
             </div>
 
             {/* Main Headline */}
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-[1.2]">
               An Integrated Industrial Conglomerate Dedicated to <br className="hidden sm:inline" />
               <strong className="font-bold text-white">Bharat's Self-Reliance</strong>
             </h2>
 
             {/* Editorial Thesis Text */}
-            <div className="max-w-3xl mx-auto space-y-5 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+            <div className="space-y-5 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
               <p>
                 Headquartered in Bhubaneswar, Odisha, <strong className="text-white font-medium">Rashtra Bharosa Group</strong> is a diversified multi-sector industrial conglomerate operating across the foundational pillars of the Indian economy: natural resources, heavy civil infrastructure, tertiary healthcare, sovereign artificial intelligence, precision agriculture, sustainable real estate, and strategic growth capital.
               </p>
@@ -360,14 +359,41 @@ const Home = () => {
             </div>
 
             {/* Action Links & Key Badges */}
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <Button asChild className="bg-brand-gold hover:bg-[#c99516] text-[#041633] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] rounded-md shadow-xl transition-all">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <Button asChild className="bg-brand-gold hover:bg-[#c99516] text-[#041633] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] rounded-md shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
                 <Link to="/about">
                   Discover Group Heritage & Governance <ArrowRight size={15} className="ml-1.5" />
                 </Link>
               </Button>
             </div>
           </motion.div>
+
+          {/* Right: 100% Full-Bleed Corporate HQ Photo (Zero Margins / Seamless Gradient) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-5 relative min-h-[420px] lg:min-h-full flex items-stretch overflow-hidden bg-[#020B18] order-1 lg:order-2"
+          >
+            <img
+              src={hqImg}
+              alt="Rashtra Bharosa Group Corporate Headquarters, Bhubaneswar"
+              className="w-full h-full object-cover object-center absolute inset-0"
+            />
+            {/* Subtle Gradient Overlays for Seamless Blending */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-transparent to-transparent lg:hidden z-10" />
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#041633] hidden lg:block z-10" />
+            
+            {/* Floating Corporate Nameplate on Headquarters Photo */}
+            <div className="absolute bottom-6 left-6 right-6 lg:bottom-10 lg:left-10 z-20 space-y-1">
+              <div className="inline-block px-3.5 py-1.5 rounded-lg bg-[#041633]/85 backdrop-blur-md border border-white/15 shadow-xl">
+                <div className="font-bold text-lg lg:text-xl text-white tracking-tight uppercase">Corporate Headquarters</div>
+                <div className="text-[11px] text-brand-gold font-semibold uppercase tracking-[0.2em]">Bhubaneswar, Odisha · Bharat</div>
+              </div>
+            </div>
+          </motion.div>
+
         </div>
       </section>
 
