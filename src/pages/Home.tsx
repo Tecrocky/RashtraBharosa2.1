@@ -35,7 +35,7 @@ import technologyImg from "@/assets/technology.jpg";
 import realestateImg from "@/assets/realestate.jpg";
 import soilImg from "@/assets/soil.jpg";
 import miningImg from "@/assets/mining.jpg";
-import founderImg from "@/assets/leadership/group/founder.png";
+import founderImg from "@/assets/leadership/group/founder-corporate.jpg";
 import founderSignImg from "@/assets/sign/founder-sign.png";
 import projectHospitalImg from "@/assets/projects/hospital.jpg";
 import miningHighlightImg from "@/assets/highlights/mining-highlight.jpg";
