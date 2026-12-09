@@ -319,6 +319,14 @@ const Footer = () => {
               Whistleblower Policy
             </Link>
             <span className="text-white/20 select-none hidden sm:inline">•</span>
+            <Link to="/legal/posh" className="hover:text-brand-gold transition-colors whitespace-nowrap">
+              PoSH Policy
+            </Link>
+            <span className="text-white/20 select-none hidden sm:inline">•</span>
+            <Link to="/investors" className="hover:text-brand-gold transition-colors whitespace-nowrap">
+              Investors
+            </Link>
+            <span className="text-white/20 select-none hidden sm:inline">•</span>
             <Link to="/sitemap" className="hover:text-brand-gold transition-colors whitespace-nowrap">
               Sitemap
             </Link>

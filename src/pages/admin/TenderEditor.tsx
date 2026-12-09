@@ -662,7 +662,7 @@ export const TenderEditor: React.FC<TenderEditorProps> = ({
               <span className="px-2.5 py-1 rounded-full bg-neutral-100 text-xs font-mono font-bold uppercase text-neutral-700">
                 {id} • {category}
               </span>
-              <h1 className="text-2xl font-serif font-bold text-neutral-900 mt-2">{title || "Untitled Tender"}</h1>
+              <h1 className="text-2xl font-sans font-bold text-neutral-900 mt-2">{title || "Untitled Tender"}</h1>
               <p className="text-xs text-neutral-500 font-mono mt-1">
                 Issued By: <strong>{issuingCompany}</strong> • Closing Date: <strong>{closingDate}</strong>
               </p>

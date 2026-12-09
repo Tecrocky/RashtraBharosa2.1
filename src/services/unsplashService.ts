@@ -1,11 +1,7 @@
 /**
- * Unsplash API Service for Rashtra Bharosa Group
- * Curated high-resolution Indian corporate, industrial, infrastructure, and heavy engineering imagery.
+ * Curated Corporate Visual Service for Rashtra Bharosa Group
+ * Uses verified curated assets without exposing third-party API keys on the client.
  */
-
-const UNSPLASH_ACCESS_KEY =
-  import.meta.env.VITE_UNSPLASH_ACCESS_KEY ||
-  "BVsyXa2p2BNCG-Z_ZfNPqcocw2ec1iiznH-MwV1mUdc";
 
 export interface UnsplashImageResult {
   id: string;
@@ -16,54 +12,15 @@ export interface UnsplashImageResult {
   photographerUrl: string;
 }
 
-// In-memory cache to prevent excessive API rate-limiting
-const imageCache: Record<string, UnsplashImageResult[]> = {};
-
 /**
- * Searches Unsplash for Indian corporate, mining, EPC, logistics, agriculture, or tech imagery.
- * Automatically appends Indian context terms to ensure only authentic Indian visuals are surfaced.
+ * Returns curated corporate, mining, EPC, logistics, agriculture, or tech imagery.
+ * Client-side API keys are intentionally omitted to prevent public key exposure.
  */
 export async function fetchIndianImagery(
   topicQuery: string,
   count = 6
 ): Promise<UnsplashImageResult[]> {
-  const sanitizedQuery = `${topicQuery} India industrial corporate infrastructure`.trim();
-
-  if (imageCache[sanitizedQuery] && imageCache[sanitizedQuery].length >= count) {
-    return imageCache[sanitizedQuery].slice(0, count);
-  }
-
-  try {
-    const endpoint = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
-      sanitizedQuery
-    )}&per_page=${count}&orientation=landscape&client_id=${UNSPLASH_ACCESS_KEY}`;
-
-    const res = await fetch(endpoint);
-    if (!res.ok) {
-      console.warn(`Unsplash API HTTP ${res.status}: fallback to curated assets`);
-      return getCuratedFallbackImages(topicQuery, count);
-    }
-
-    const data = await res.json();
-    if (!data.results || !Array.isArray(data.results) || data.results.length === 0) {
-      return getCuratedFallbackImages(topicQuery, count);
-    }
-
-    const results: UnsplashImageResult[] = data.results.map((photo: any) => ({
-      id: photo.id,
-      url: photo.urls?.regular || photo.urls?.full,
-      thumbUrl: photo.urls?.small || photo.urls?.thumb,
-      alt: photo.alt_description || photo.description || `${topicQuery} - India industrial infrastructure`,
-      photographerName: photo.user?.name || "Unsplash Contributor",
-      photographerUrl: photo.user?.links?.html || "https://unsplash.com",
-    }));
-
-    imageCache[sanitizedQuery] = results;
-    return results;
-  } catch (error) {
-    console.warn("Unsplash fetch error:", error);
-    return getCuratedFallbackImages(topicQuery, count);
-  }
+  return getCuratedFallbackImages(topicQuery, count);
 }
 
 /**

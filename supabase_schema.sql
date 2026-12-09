@@ -292,65 +292,81 @@ ALTER TABLE public.admin_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- ============================================================================
--- 14. PERMISSIVE POLICIES (Allow Public Read & Form Writes + Full Admin Sync)
+-- 14. LEAST-PRIVILEGE RLS POLICIES (Public Read Published / Public Insert Only; Admin Write)
 -- ============================================================================
 -- Inquiries Policies
-CREATE POLICY "Allow public insert to inquiries" ON public.inquiries FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow read inquiries" ON public.inquiries FOR SELECT USING (true);
-CREATE POLICY "Allow update inquiries" ON public.inquiries FOR UPDATE USING (true);
+CREATE POLICY "Public submit inquiry" ON public.inquiries FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY "Admins manage inquiries" ON public.inquiries FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Candidate Applications Policies
-CREATE POLICY "Allow public insert to candidate_applications" ON public.candidate_applications FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow read candidate_applications" ON public.candidate_applications FOR SELECT USING (true);
-CREATE POLICY "Allow update candidate_applications" ON public.candidate_applications FOR UPDATE USING (true);
+CREATE POLICY "Public submit candidate_applications" ON public.candidate_applications FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY "Admins manage candidate_applications" ON public.candidate_applications FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
--- Articles Policies (Public can read published; Admin can manage all)
-CREATE POLICY "Allow public read articles" ON public.articles FOR SELECT USING (true);
-CREATE POLICY "Allow insert articles" ON public.articles FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow update articles" ON public.articles FOR UPDATE USING (true);
-CREATE POLICY "Allow delete articles" ON public.articles FOR DELETE USING (true);
+-- Articles Policies
+CREATE POLICY "Public read published articles" ON public.articles FOR SELECT TO anon, authenticated
+  USING (status = 'Published' OR EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
+CREATE POLICY "Admins manage articles" ON public.articles FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- News Policies
-CREATE POLICY "Allow public read news" ON public.news FOR SELECT USING (true);
-CREATE POLICY "Allow insert news" ON public.news FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow update news" ON public.news FOR UPDATE USING (true);
-CREATE POLICY "Allow delete news" ON public.news FOR DELETE USING (true);
+CREATE POLICY "Public read published news" ON public.news FOR SELECT TO anon, authenticated
+  USING (status = 'Published' OR EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
+CREATE POLICY "Admins manage news" ON public.news FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Media Posts Policies
-CREATE POLICY "Allow public read media_posts" ON public.media_posts FOR SELECT USING (true);
-CREATE POLICY "Allow insert media_posts" ON public.media_posts FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow update media_posts" ON public.media_posts FOR UPDATE USING (true);
+CREATE POLICY "Public read published media_posts" ON public.media_posts FOR SELECT TO anon, authenticated
+  USING (status = 'Published' OR EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
+CREATE POLICY "Admins manage media_posts" ON public.media_posts FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Media Assets Policies
-CREATE POLICY "Allow public read media_assets" ON public.media_assets FOR SELECT USING (true);
-CREATE POLICY "Allow insert media_assets" ON public.media_assets FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public read media_assets" ON public.media_assets FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY "Admins manage media_assets" ON public.media_assets FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Tenders Policies
-CREATE POLICY "Allow public read tenders" ON public.tenders FOR SELECT USING (true);
-CREATE POLICY "Allow insert tenders" ON public.tenders FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow update tenders" ON public.tenders FOR UPDATE USING (true);
+CREATE POLICY "Public read published tenders" ON public.tenders FOR SELECT TO anon, authenticated
+  USING (status IN ('Active', 'Closed') OR EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
+CREATE POLICY "Admins manage tenders" ON public.tenders FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Bids Policies
-CREATE POLICY "Allow public insert bids" ON public.bids FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow read bids" ON public.bids FOR SELECT USING (true);
-CREATE POLICY "Allow update bids" ON public.bids FOR UPDATE USING (true);
+CREATE POLICY "Public submit bids" ON public.bids FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY "Admins manage bids" ON public.bids FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Jobs Policies
-CREATE POLICY "Allow public read jobs" ON public.jobs FOR SELECT USING (true);
-CREATE POLICY "Allow insert jobs" ON public.jobs FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow update jobs" ON public.jobs FOR UPDATE USING (true);
+CREATE POLICY "Public read active jobs" ON public.jobs FOR SELECT TO anon, authenticated
+  USING (status IN ('Active', 'Closed') OR EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
+CREATE POLICY "Admins manage jobs" ON public.jobs FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Suppliers Policies
-CREATE POLICY "Allow public insert suppliers" ON public.suppliers FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow read suppliers" ON public.suppliers FOR SELECT USING (true);
+CREATE POLICY "Public submit suppliers" ON public.suppliers FOR INSERT TO anon, authenticated WITH CHECK (true);
+CREATE POLICY "Admins manage suppliers" ON public.suppliers FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- Admin Profiles Policies
-CREATE POLICY "Allow read admin_profiles" ON public.admin_profiles FOR SELECT USING (true);
-CREATE POLICY "Allow write admin_profiles" ON public.admin_profiles FOR ALL USING (true);
+CREATE POLICY "Admins read own profile" ON public.admin_profiles FOR SELECT TO authenticated
+  USING (user_id = (SELECT auth.uid()));
 
 -- Audit Logs Policies
-CREATE POLICY "Allow insert audit_logs" ON public.audit_logs FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow read audit_logs" ON public.audit_logs FOR SELECT USING (true);
+CREATE POLICY "Admins manage audit_logs" ON public.audit_logs FOR ALL TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.admin_profiles ap WHERE ap.user_id = (SELECT auth.uid())));
 
 -- ============================================================================
 -- 15. ENABLE SUPABASE REALTIME REPLICATION

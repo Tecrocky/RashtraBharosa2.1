@@ -8,10 +8,10 @@ import MetaTags from "@/components/MetaTags";
 // Assets
 import miningVideo from "@/assets/VIDEOS/mining-background-RBG.mp4";
 import miningLogo from "@/assets/Subsidiary-logos/mining-logo.png";
-import miningImg from "@/assets/mining.jpg";
-import miningHighlightImg from "@/assets/highlights/mining-highlight.jpg";
-import mineDumperPhoto3 from "@/assets/projects/MININGING/mines_area-20260923-0003.jpg";
-import mineFieldPhoto1 from "@/assets/projects/MININGING/mines_area-20260923-0001.jpg";
+import miningImg from "@/assets/mining.webp";
+import miningHighlightImg from "@/assets/highlights/mining-highlight.webp";
+import mineDumperPhoto3 from "@/assets/projects/MININGING/mines_area-20260923-0003.webp";
+import mineFieldPhoto1 from "@/assets/projects/MININGING/mines_area-20260923-0001.webp";
 
 const MiningOverview: React.FC = () => {
   const miningSchema = {
@@ -50,7 +50,7 @@ const MiningOverview: React.FC = () => {
         <div className="max-w-[1500px] w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
           <div className="max-w-5xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-black/50 text-brand-gold border border-white/20 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
               <span>Mining & Mineral Resources Platform • Rashtra Bharosa Group</span>
             </div>
             

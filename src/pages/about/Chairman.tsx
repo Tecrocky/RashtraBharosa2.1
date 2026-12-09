@@ -4,7 +4,7 @@ import MetaTags from "@/components/MetaTags";
 
 // Master Video & Assets
 import odishaHeroVideo from "@/assets/VIDEOS/odisha-hero.mp4";
-import chairmanImg from "@/assets/leadership/group/Vikramaditiya-abt.jpeg";
+import chairmanImg from "@/assets/leadership/group/Vikramaditya-abt.webp";
 import chairmanSignImg from "@/assets/sign/chairman-sign.png";
 
 const Chairman: React.FC = () => {
@@ -44,7 +44,7 @@ const Chairman: React.FC = () => {
                 Office of the Chairman
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light tracking-tight text-white leading-tight">
               <strong className="font-semibold text-white">Vikramaditya Singh Rathore</strong>
             </h1>
             <p className="text-sm sm:text-base font-medium text-slate-200 uppercase tracking-[0.16em]">
@@ -73,7 +73,7 @@ const Chairman: React.FC = () => {
             <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
               Fiduciary Stewardship & Board Direction
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium text-[#041633]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium text-[#041633]">
               Vikramaditya Singh Rathore
             </h2>
             <p className="text-sm sm:text-base text-slate-500 uppercase tracking-[0.16em]">
@@ -83,15 +83,15 @@ const Chairman: React.FC = () => {
         </div>
 
         {/* Full-Width Lead Editorial Pull-Quote */}
-        <blockquote className="w-full font-serif italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
+        <blockquote className="w-full font-sans italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
           “A growing conglomerate requires leaders who understand both the harsh realities of physical ground operations and the rigorous fiduciary discipline of board governance.”
         </blockquote>
 
-        {/* Full-Width Narrative Chapter 1 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 01</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               From Operating Leadership to Group Chairmanship
             </h3>
           </div>
@@ -106,11 +106,11 @@ const Chairman: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 2 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 02</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               Governance Philosophy & Institutional Oversight
             </h3>
           </div>
@@ -134,7 +134,7 @@ const Chairman: React.FC = () => {
               className="h-14 w-auto object-contain mix-blend-multiply opacity-90"
             />
             <div>
-              <div className="font-serif font-semibold text-xl text-[#041633]">Vikramaditya Singh Rathore</div>
+              <div className="font-sans font-semibold text-xl text-[#041633]">Vikramaditya Singh Rathore</div>
               <div className="text-xs sm:text-sm text-slate-500 uppercase tracking-wider">Chairman of the Board • Rashtra Bharosa Group</div>
             </div>
           </div>

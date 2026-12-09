@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Briefcase,
   Layers,
+  Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SubsidiaryItem } from "@/pages/admin/VenturesManager";
@@ -24,41 +25,42 @@ import { SubsidiaryItem } from "@/pages/admin/VenturesManager";
 import odishaHeroVideo from "@/assets/VIDEOS/odisha-hero.mp4";
 
 // Proprietary & Stock Visual Assets
-import healthcareImg from "@/assets/healthcare.jpg";
-import healthcareHighlightImg from "@/assets/highlights/healthcare-highlight.jpg";
-import stockHealthcareIcu from "@/assets/stock/stock_healthcare_cardio.jpg";
-import stockHealthcareMri from "@/assets/stock/healthcare_mri.jpg";
+import healthcareImg from "@/assets/healthcare.webp";
+import healthcareHighlightImg from "@/assets/highlights/healthcare-highlight.webp";
+import stockHealthcareIcu from "@/assets/stock/stock_healthcare_cardio.webp";
+import stockHealthcareMri from "@/assets/stock/healthcare_mri.webp";
 
-import technologyImg from "@/assets/technology.jpg";
-import stockTechServer from "@/assets/stock/tech_ai_network.jpg";
-import stockTechRobotics from "@/assets/stock/tech_robotics.jpg";
+import technologyImg from "@/assets/technology.webp";
+import stockTechServer from "@/assets/stock/tech_ai_network.webp";
+import stockTechRobotics from "@/assets/stock/tech_robotics.webp";
 
-import realestateImg from "@/assets/realestate.jpg";
-import stockRealEstateExterior from "@/assets/stock/realestate_luxury_exterior.jpg";
-import stockRealEstateInterior from "@/assets/stock/realestate_interior.jpg";
+import realestateImg from "@/assets/realestate.webp";
+import stockRealEstateExterior from "@/assets/stock/realestate_luxury_exterior.webp";
+import stockRealEstateInterior from "@/assets/stock/realestate_interior.webp";
 
-import soilImg from "@/assets/soil.jpg";
-import agriHighlightImg from "@/assets/highlights/agri-highlight.jpg";
-import stockAgriDrone from "@/assets/stock/stock_agri_drone.jpg";
-import stockAgriHarvest from "@/assets/stock/agri_harvest.jpg";
+import soilImg from "@/assets/soil.webp";
+import agriHighlightImg from "@/assets/highlights/agri-highlight.webp";
+import stockAgriDrone from "@/assets/stock/stock_agri_drone.webp";
+import stockAgriHarvest from "@/assets/stock/agri_harvest.webp";
 
-import miningImg from "@/assets/mining.jpg";
-import miningHighlightImg from "@/assets/highlights/mining-highlight.jpg";
-import stockMiningQuarry from "@/assets/stock/stock_mining_quarry.jpg";
-import stockMiningConveyor from "@/assets/stock/mining_conveyor.jpg";
+import miningImg from "@/assets/mining.webp";
+import miningHighlightImg from "@/assets/highlights/mining-highlight.webp";
+import stockMiningQuarry from "@/assets/stock/stock_mining_quarry.webp";
+import stockMiningConveyor from "@/assets/stock/mining_conveyor.webp";
 
-import innovexImg from "@/assets/innovex.png";
-import stockInfraHeavy from "@/assets/stock/infra_highway.jpg";
-import stockInfraCranes from "@/assets/stock/infra_cranes.jpg";
+import innovexImg from "@/assets/innovex.webp";
+import stockInfraHeavy from "@/assets/stock/infra_highway.webp";
+import stockInfraCranes from "@/assets/stock/infra_cranes.webp";
 
-import royalbirdsImg from "@/assets/royalbirds.png";
-import stockBoardroom from "@/assets/stock/stock_corporate_boardroom.jpg";
-import stockCommercialPark from "@/assets/stock/commercial_techpark.jpg";
+import royalbirdsImg from "@/assets/royalbirds.webp";
+import stockBoardroom from "@/assets/stock/stock_corporate_boardroom.webp";
+import stockCommercialPark from "@/assets/stock/commercial_techpark.webp";
 
-import hqImg from "@/assets/hq.jpeg";
+import hqImg from "@/assets/hq.webp";
+import saeshaLogo from "@/assets/ventures/Where we invested/saesha.webp";
 
 // Odisha Heritage Background Assets
-import bgKonark1 from "@/assets/background/background-1.png";
+import bgKonark1 from "@/assets/background/background-1.webp";
 
 const initialBusinesses = [
   {
@@ -185,7 +187,7 @@ const initialBusinesses = [
       "IGBC certified green building standards & solar integration",
       "Smart IoT automated facilities & biometric access management",
     ],
-    accentGradient: "from-purple-600 to-slate-900",
+    accentGradient: "from-slate-700 to-[#041633]",
   },
   {
     id: "investments",
@@ -207,6 +209,28 @@ const initialBusinesses = [
       "Cross-vertical financial synergy & risk mitigation frameworks",
     ],
     accentGradient: "from-amber-600 to-yellow-950",
+  },
+  {
+    id: "saesha",
+    name: "Saesha Industrial Enterprises",
+    sector: "Industrial Solutions & Fleet Logistics",
+    path: "/ventures/saesha",
+    icon: Truck,
+    primaryImage: stockInfraHeavy,
+    secondaryImage: stockInfraCranes,
+    tertiaryImage: stockMiningQuarry,
+    badge: "Enterprise 08 • Industrial Solutions",
+    leadStatement: "Specialized industrial machinery leasing, heavy vehicle transport fleets, and certified industrial manpower.",
+    editorial:
+      "Saesha Industrial Enterprises operates as an agile industrial services and logistics enterprise backed through promoter equity by Royal Birds Group. Specializing in Eastern India's core mining and manufacturing corridors, the enterprise delivers reliable heavy earthmoving equipment rentals, commercial logistics haulage, and trained technical manpower to ensure non-stop operations.",
+    capabilities: [
+      "Heavy earthmoving machinery leasing (excavators, loaders, graders)",
+      "High-capacity commercial tipper fleets & bulk raw material haulage",
+      "DGMS-certified industrial operators & specialized site engineers",
+      "Rapid site deployment protocols across Odisha & Eastern India",
+    ],
+    accentGradient: "from-purple-600 to-indigo-950",
+    externalUrl: "https://saeshaenterprises.in/",
   },
 ];
 
@@ -242,14 +266,7 @@ const Businesses: React.FC = () => {
     <div className="bg-[#F8FAFC] text-slate-900 font-sans antialiased min-h-screen selection:bg-[#062B63] selection:text-white">
       {/* Hero Header with Master Indian Industrial Conglomerate Backdrop */}
       <section className="relative pt-44 pb-14 lg:pt-56 lg:pb-20 overflow-hidden flex items-end min-h-[440px] lg:min-h-[500px] bg-[#041633]">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1758873269035-aae0e1fd3422?auto=format&fit=crop&w=2000&q=80"
-            alt="Indian Corporate Enterprise Directorate"
-            className="w-full h-full object-cover object-center scale-105"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-[#041633]/85 to-[#041633]/60 z-0 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030F24] via-[#041633] to-[#041633] z-0 pointer-events-none"></div>
 
         <div className="max-w-[1500px] w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
           <div className="max-w-5xl space-y-3">
@@ -356,36 +373,24 @@ const Businesses: React.FC = () => {
 
                     {/* Card Grid Content */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8 items-center">
-                      {/* Left Column: Single Office Visual Asset */}
-                      <div className="lg:col-span-5 space-y-4">
-                        <div className="relative rounded-xl overflow-hidden shadow-lg border border-slate-200/90 aspect-[4/3] bg-slate-100 group">
+                      {/* Left Column: Clean Visual Asset Without Synthetic Dark Overlays */}
+                      <div className="lg:col-span-5 space-y-3">
+                        <div className="rounded-xl overflow-hidden shadow-sm border border-slate-200 aspect-[4/3] bg-slate-100">
                           <img
                             src={biz.primaryImage}
                             alt={biz.name}
-                            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
+                            className="w-full h-full object-cover"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
-                          <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-gold">
-                              Official Office / Operational Facility
-                            </div>
-                            <div className="text-sm font-bold">{biz.name}</div>
-                          </div>
                         </div>
-
-                        {/* Highlight Pill */}
-                        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-slate-700 font-normal leading-relaxed shadow-xs">
-                          <span className="font-bold text-[#062B63] uppercase tracking-[0.14em] text-[10px] block mb-1">
-                            Strategic Thesis:
-                          </span>
-                          {biz.leadStatement}
-                        </div>
+                        <p className="text-xs text-slate-500 font-normal italic">
+                          Official facility and operational asset: {biz.name}.
+                        </p>
                       </div>
 
                       {/* Right Column: Editorial & Capabilities */}
                       <div className="lg:col-span-7 space-y-4">
                         <h3 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight leading-tight">
-                          <strong className="font-bold text-[#062B63]">{biz.name}</strong>
+                          <strong className="font-semibold text-[#062B63]">{biz.name}</strong>
                         </h3>
 
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
@@ -395,28 +400,41 @@ const Businesses: React.FC = () => {
                         {/* Capabilities */}
                         <div className="space-y-2 pt-1">
                           <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#062B63]">
-                            Core Capabilities:
+                            Key Focus Areas:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-800">
                             {biz.capabilities.map((cap, cIdx) => (
                               <div
                                 key={cIdx}
-                                className="flex items-start gap-2 bg-[#F8FAFC] p-2.5 rounded border border-slate-200"
+                                className="flex items-start gap-2 bg-[#F8FAFC] p-2.5 rounded border border-slate-200/80"
                               >
-                                <CheckCircle2 size={13} className="text-[#198C43] shrink-0 mt-0.5" />
-                                <span className="text-[11px] leading-snug font-medium text-slate-800">{cap}</span>
+                                <CheckCircle2 size={13} className="text-[#062B63] shrink-0 mt-0.5" />
+                                <span className="text-[11px] leading-snug font-medium text-slate-700">{cap}</span>
                               </div>
                             ))}
                           </div>
                         </div>
 
-                        {/* Single Clean Action Link */}
-                        <div className="pt-2">
-                          <Button asChild className="btn-primary bg-[#062B63] hover:bg-[#093d8f] text-white text-xs font-semibold uppercase tracking-[0.14em] rounded shadow-sm px-6 py-2.5">
-                            <Link to={biz.path}>
-                              Read More About {biz.name} <ArrowRight size={13} className="ml-1.5" />
-                            </Link>
-                          </Button>
+                        {/* Single Clean Editorial Link */}
+                        <div className="pt-2 flex items-center gap-4">
+                          <Link
+                            to={biz.path}
+                            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#062B63] hover:text-brand-gold transition-colors"
+                          >
+                            <span>Explore Vertical Details</span>
+                            <ArrowRight size={13} />
+                          </Link>
+                          {"externalUrl" in biz && biz.externalUrl && (
+                            <a
+                              href={biz.externalUrl as string}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-700 hover:text-purple-900 transition-colors"
+                            >
+                              <span>Official Site</span>
+                              <ChevronRight size={13} />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>

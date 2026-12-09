@@ -1,4 +1,4 @@
-import { defineConfig, Plugin } from "vite";
+import { defineConfig, loadEnv, Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -6,6 +6,8 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 function resendDevProxyPlugin(): Plugin {
+  const env = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "");
+
   return {
     name: "resend-dev-proxy",
     configureServer(server) {
@@ -18,7 +20,13 @@ function resendDevProxyPlugin(): Plugin {
           req.on("end", async () => {
             try {
               const parsed = JSON.parse(body);
-              const apiKey = process.env.VITE_RESEND_API_KEY || "";
+              const apiKey = env.RESEND_API_KEY || process.env.RESEND_API_KEY || "";
+              if (!apiKey) {
+                res.statusCode = 503;
+                res.setHeader("Content-Type", "application/json");
+                res.end(JSON.stringify({ error: "RESEND_API_KEY is not configured on the server" }));
+                return;
+              }
               const response = await fetch("https://api.resend.com/emails", {
                 method: "POST",
                 headers: {

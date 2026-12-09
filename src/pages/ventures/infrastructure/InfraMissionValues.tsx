@@ -4,7 +4,7 @@ import { ShieldCheck, Building2, ArrowRight } from "lucide-react";
 import VentureSubnav from "@/components/ventures/VentureSubnav";
 import { Button } from "@/components/ui/button";
 import infraVideo from "@/assets/VIDEOS/Construction Video.mp4";
-import innovexImg from "@/assets/innovex.png";
+import innovexImg from "@/assets/innovex.webp";
 
 const InfraMissionValues: React.FC = () => {
   return (
@@ -16,7 +16,7 @@ const InfraMissionValues: React.FC = () => {
         <div className="max-w-[1500px] w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
           <div className="max-w-5xl space-y-2.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-black/40 text-brand-gold border border-white/20 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
               <span>Foundational Doctrine</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase leading-tight drop-shadow-lg">

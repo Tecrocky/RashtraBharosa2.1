@@ -389,7 +389,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ defaultTab = "overview" })
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-serif font-bold text-sm sm:text-base text-slate-950 tracking-tight">
+                <span className="font-sans font-bold text-sm sm:text-base text-slate-950 tracking-tight">
                   Rashtra Bharosa Group
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 uppercase">
@@ -734,7 +734,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ defaultTab = "overview" })
               {/* Greeting Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
                 <div>
-                  <h1 className="text-2xl font-serif font-bold text-slate-900 tracking-tight">
+                  <h1 className="text-2xl font-sans font-bold text-slate-900 tracking-tight">
                     Executive Dashboard
                   </h1>
                   <p className="text-xs text-slate-500 font-mono mt-0.5">

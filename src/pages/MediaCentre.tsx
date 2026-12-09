@@ -45,6 +45,7 @@ import {
 } from "@/data/mediaData";
 import { ArticleItem } from "@/pages/admin/ArticleEditor";
 import { dispatchConfirmationNotification } from "@/lib/trackingService";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import MetaTags from "@/components/MetaTags";
 
 export interface BrandAccessUser {
@@ -79,7 +80,7 @@ const MediaCentre: React.FC = () => {
     content: [item.content],
     image:
       item.featuredImage ||
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+      "/assets/hq.webp",
     tags: item.tags || ["Corporate", "Executive Announcement"],
     featured: item.status === "Published",
   });
@@ -115,7 +116,7 @@ const MediaCentre: React.FC = () => {
             content: [d.content || ""],
             image:
               d.featured_image ||
-              "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=1200&q=80",
+              "/assets/hq.webp",
             tags: Array.isArray(d.tags) ? d.tags : ["Corporate"],
             featured: true,
           }));
@@ -567,7 +568,7 @@ const MediaCentre: React.FC = () => {
       <section className="relative pt-36 sm:pt-44 pb-12 lg:pt-48 lg:pb-16 overflow-hidden flex items-end min-h-[420px] lg:min-h-[460px] bg-[#041633]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1575507479993-7bb702d5e966?auto=format&fit=crop&w=2000&q=80"
+            src="/assets/hq.webp"
             alt="Indian Corporate Press & Media Conference"
             className="w-full h-full object-cover object-center scale-105"
           />
@@ -1305,7 +1306,7 @@ const MediaCentre: React.FC = () => {
                           </span>
                           <span className="text-[10px] font-mono text-slate-500">Playfair Display / Serif</span>
                         </div>
-                        <p className="text-base font-serif italic text-slate-800">
+                        <p className="text-base font-sans italic text-slate-800">
                           "Rooted in Trust, Rising with Bharat"
                         </p>
                         <p className="text-xs text-slate-500">
@@ -1868,8 +1869,8 @@ const MediaCentre: React.FC = () => {
                   return (
                     <div
                       key={idx}
-                      className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-700 prose-p:leading-relaxed prose-img:rounded-2xl"
-                      dangerouslySetInnerHTML={{ __html: p }}
+                      className="prose prose-slate max-w-none prose-headings:font-sans prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-700 prose-p:leading-relaxed prose-img:rounded-2xl"
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(p) }}
                     />
                   );
                 }

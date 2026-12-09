@@ -1187,7 +1187,7 @@ export const FormsManager: React.FC<FormsManagerProps> = ({ initialTab = "enquir
                 <span className="text-xs font-mono font-bold text-neutral-500">{selectedInquiry.id}</span>
                 <span className="text-xs text-neutral-400 font-mono">{selectedInquiry.timestamp}</span>
               </div>
-              <h3 className="text-xl font-serif font-bold text-neutral-900">{selectedInquiry.subject}</h3>
+              <h3 className="text-xl font-sans font-bold text-neutral-900">{selectedInquiry.subject}</h3>
               <p className="text-xs text-neutral-500 mt-0.5">Form: {selectedInquiry.reason || "Corporate Inquiry"}</p>
             </div>
 

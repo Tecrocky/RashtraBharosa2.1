@@ -459,7 +459,7 @@ export const MediaEditor: React.FC<MediaEditorProps> = ({
               <span className="px-3 py-1 rounded-full bg-neutral-100 text-xs font-mono font-bold uppercase text-neutral-700">
                 {mediaType}
               </span>
-              <h1 className="text-3xl font-serif font-bold text-neutral-900 mt-2">{title || "Untitled Gallery"}</h1>
+              <h1 className="text-3xl font-sans font-bold text-neutral-900 mt-2">{title || "Untitled Gallery"}</h1>
               <p className="text-xs text-neutral-500 font-mono mt-1">{date} • {relatedBusiness}</p>
             </div>
             {description && <p className="text-sm text-neutral-600 leading-relaxed">{description}</p>}

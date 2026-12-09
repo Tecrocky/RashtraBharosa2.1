@@ -35,7 +35,7 @@ const VedRi: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
             Sovereign R&D Venture • VED Ri Robotics Laboratory
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light text-[#041633] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light text-[#041633] tracking-tight">
             <strong className="font-semibold">VED Ri</strong> Embodied Robotics & Autonomous Heavy Systems
           </h1>
           <p className="text-sm sm:text-base lg:text-lg font-medium text-slate-600 uppercase tracking-[0.14em]">
@@ -57,15 +57,15 @@ const VedRi: React.FC = () => {
         </div>
 
         {/* Full-Width Lead Editorial Pull-Quote */}
-        <blockquote className="w-full font-serif italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
+        <blockquote className="w-full font-sans italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
           “The greatest measure of technological advancement is removing human workers from life-threatening industrial hazards through infallible robotic engineering.”
         </blockquote>
 
-        {/* Full-Width Narrative Chapter 1 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 01</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               The Mission of Embodied Robotics
             </h3>
           </div>
@@ -80,11 +80,11 @@ const VedRi: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 2 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 02</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               Three Specialized Robotic Form Factors
             </h3>
           </div>
@@ -102,11 +102,11 @@ const VedRi: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 3 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 03</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               Zero-Latency Tele-Operation & Failsafe Control
             </h3>
           </div>

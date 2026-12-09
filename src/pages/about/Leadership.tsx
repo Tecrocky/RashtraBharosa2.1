@@ -85,7 +85,7 @@ export interface SubsidiaryLeadershipData {
 // 1. BOARD OF DIRECTORS (8 Official Board Members)
 const groupBoardLeaders: Leader[] = [
   {
-    name: "Vikramaditiya Singh Rathore",
+    name: "Vikramaditya Singh Rathore",
     role: "Chairman of the Board",
     category: "Board of Directors",
     img: getBoardImg("Chairman"),
@@ -354,12 +354,28 @@ const Leadership: React.FC = () => {
       return "Vikramaditya Singh Rathore serves as Chairman of Rashtra Bharosa Group (assumed 26 August 2026), bringing 30+ years in mining. He previously served as MD of Rathore Mining Corp, CEO of Utkal Mining, and holds an IIT ISM Dhanbad B.Tech, XLRI PGDM, and IIM Ahmedabad credential.";
     }
     if (leader.name.includes("Prinseesh Yashraj Pratap")) {
-      return "Prinseesh Yashraj Pratap serves as Group Chief Executive Officer at Rashtra Bharosa Group, leading strategy across 5 core verticals. He previously served as CAO at Innovex Construction and holds an MBA from Ranchi University and a B.Tech from BPUT, Odisha.";
+      return "Prinseesh Yashraj Pratap serves as Group Chief Executive Officer at Rashtra Bharosa Group, leading strategy across core operating verticals. He previously served as CAO at Innovex Construction and holds an MBA from Ranchi University and a B.Tech from BPUT, Odisha.";
     }
     if (leader.bio) {
-      return `${leader.name} is ${leader.role} at Rashtra Bharosa Group, responsible for ${leader.bio.charAt(0).toLowerCase() + leader.bio.slice(1)}${leader.credentials ? ` Bringing deep domain experience in ${leader.credentials}.` : ""}`;
+      // Fix grammatical agreement: converts "Coordinates..." or "Leads..." into gerund or clean phrase
+      const gerundBio = leader.bio
+        .replace(/^Coordinates\b/i, "coordinating")
+        .replace(/^Manages\b/i, "managing")
+        .replace(/^Directs\b/i, "directing")
+        .replace(/^Maintains\b/i, "maintaining")
+        .replace(/^Optimizes\b/i, "optimizing")
+        .replace(/^Analyzes\b/i, "analyzing")
+        .replace(/^Leads\b/i, "leading")
+        .replace(/^Oversees\b/i, "overseeing")
+        .replace(/^Architects\b/i, "architecting")
+        .replace(/^Harmonizes\b/i, "harmonizing")
+        .replace(/^Guarantees\b/i, "guaranteeing")
+        .replace(/^Enforces\b/i, "enforcing")
+        .replace(/^Provides\b/i, "providing");
+
+      return `${leader.name} serves as ${leader.role} at Rashtra Bharosa Group, responsible for ${gerundBio}${leader.credentials ? ` Bringing deep domain experience in ${leader.credentials}.` : ""}`;
     }
-    return `${leader.name} is ${leader.role} at Rashtra Bharosa Group, contributing to the Group’s strategic and operational priorities.`;
+    return `${leader.name} serves as ${leader.role} at Rashtra Bharosa Group, contributing to the Group’s strategic and operational priorities.`;
   };
 
   const renderLeaderCard = (leader: Leader, index: number) => {
@@ -367,41 +383,35 @@ const Leadership: React.FC = () => {
     const apexLink = getApexLink(leader.name);
 
     const CardContent = (
-      <div className="bg-white rounded-lg border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group h-full">
+      <div className="bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group h-full">
         <div>
-          {/* Card Portrait Header - 4:5 Editorial Portrait Ratio */}
-          <div className="aspect-[4/5] bg-[#F8FAFC] overflow-hidden relative flex items-center justify-center">
+          {/* Card Portrait Header - 3:4 High-end Editorial Ratio */}
+          <div className="aspect-[3/4] bg-slate-100 overflow-hidden relative flex items-center justify-center">
             {leader.img && !leader.isHanger ? (
               <img
                 src={leader.img}
                 alt={leader.name}
-                className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-700"
+                className="w-full h-full object-cover object-top filter grayscale contrast-[1.05] group-hover:grayscale-0 group-hover:scale-102 transition-all duration-500"
               />
             ) : (
               /* Distinguished Institutional Directorate Placeholder */
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#062B63]/5 via-white to-slate-100 relative group-hover:bg-[#062B63]/10 transition-colors">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#062B63] text-brand-gold font-bold text-xl sm:text-2xl flex items-center justify-center shadow-md border border-brand-gold/40 mb-3">
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-slate-50 relative">
+                <div className="w-16 h-16 rounded-full bg-[#041633] text-brand-gold font-bold text-xl flex items-center justify-center shadow-sm mb-3">
                   {initials}
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[10px] font-semibold uppercase tracking-[0.14em] bg-[#062B63]/10 text-[#062B63]">
-                  <Users size={11} /> Rashtra Bharosa Directorate
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[10px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-200/60">
+                  <Users size={11} /> Group Directorate
                 </div>
-              </div>
-            )}
-
-            {leader.category && (
-              <div className="absolute top-3 left-3 bg-[#062B63]/90 backdrop-blur-md text-brand-gold px-2.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-[0.16em] shadow-xs">
-                {leader.category}
               </div>
             )}
           </div>
 
           {/* Clean Editorial Content: Name, Role and Short Concise Monograph */}
-          <div className="p-5 sm:p-6 space-y-2.5">
-            <h4 className="text-base sm:text-lg font-bold text-[#062B63] group-hover:text-brand-gold transition-colors leading-tight">
+          <div className="p-5 sm:p-6 space-y-2">
+            <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#041633] transition-colors leading-tight tracking-tight">
               {leader.name}
             </h4>
-            <div className="text-xs sm:text-[13px] font-semibold text-[#A87930] uppercase tracking-[0.12em] leading-snug">
+            <div className="text-[11px] sm:text-xs font-semibold text-brand-gold uppercase tracking-wider leading-snug">
               {leader.role}
             </div>
             <p className="text-xs text-slate-600 leading-relaxed pt-2.5 border-t border-slate-100 font-normal">
@@ -412,8 +422,9 @@ const Leadership: React.FC = () => {
 
         {apexLink && (
           <div className="px-5 sm:px-6 pb-5 pt-0">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#062B63] group-hover:text-brand-gold transition-colors uppercase tracking-[0.14em]">
-              View Full Monograph &rarr;
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#041633] group-hover:text-brand-gold transition-colors uppercase tracking-wider">
+              <span>View Executive Profile</span>
+              <span className="text-sm">→</span>
             </span>
           </div>
         )}
@@ -450,14 +461,14 @@ const Leadership: React.FC = () => {
   const isApexLeader = (name: string) => {
     return (
       name.includes("Subransu Mohanty") ||
-      name.includes("Vikramaditiya Singh Rathore") ||
+      name.includes("Vikramaditya Singh Rathore") ||
       name.includes("Prinseesh Yashraj Pratap")
     );
   };
 
   const getApexLink = (name: string) => {
     if (name.includes("Subransu Mohanty")) return "/about/founder";
-    if (name.includes("Vikramaditiya Singh Rathore")) return "/about/chairman";
+    if (name.includes("Vikramaditya Singh Rathore")) return "/about/chairman";
     if (name.includes("Prinseesh Yashraj Pratap")) return "/about/ceo";
     return null;
   };
@@ -483,30 +494,27 @@ const Leadership: React.FC = () => {
 
   return (
     <div className="bg-white text-[#1F2937] font-sans antialiased min-h-screen">
-      {/* 1. Full-Bleed Conglomerate Hero Section with Indian Corporate Leadership Team Backdrop */}
-      <section className="relative pt-44 pb-16 lg:pt-56 lg:pb-24 overflow-hidden flex items-end min-h-[460px] lg:min-h-[520px] bg-[#041633]">
+      {/* 1. Full-Bleed Conglomerate Hero Section */}
+      <section className="relative pt-40 pb-14 lg:pt-48 lg:pb-18 overflow-hidden flex items-end min-h-[380px] lg:min-h-[440px] bg-[#041633]">
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=2000&q=80"
-            alt="Indian Corporate Leadership Council and Directors"
-            className="w-full h-full object-cover object-center scale-105"
+            alt="Corporate Governance Directorate"
+            className="w-full h-full object-cover object-center opacity-30"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-[#041633]/85 to-[#041633]/60 z-0 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-[#041633]/90 to-[#041633]/70 z-0 pointer-events-none" />
 
         <div className="max-w-[1500px] w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="w-6 h-[2px] bg-brand-gold" />
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
-                Leadership & Governance Directory
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-white leading-tight">
-              <strong className="font-semibold text-white">Leadership Directory</strong>
+          <div className="max-w-3xl space-y-3">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-brand-gold block">
+              Governance & Directorate
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+              Leadership Directory
             </h1>
-            <p className="text-sm sm:text-base font-medium text-slate-200 uppercase tracking-[0.16em]">
-              Board of Directors • Group Executive Committee • Group Directors
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              Fiduciary trustees, executive leaders, and operational directors stewarding the strategic growth and institutional governance of Rashtra Bharosa Group.
             </p>
           </div>
         </div>
@@ -516,54 +524,54 @@ const Leadership: React.FC = () => {
       <AboutSubnav />
 
       {/* Main Leadership Category Selector & Search Bar */}
-      <section className="py-6 bg-[#F8FAFC] border-b border-slate-200 sticky top-[100px] md:top-[108px] z-30 shadow-xs">
+      <section className="py-4 bg-white border-b border-slate-200 sticky top-[110px] md:top-[120px] z-30 shadow-xs">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Category Switcher Tabs */}
-            <div className="flex items-center p-1 bg-slate-200/80 rounded-lg w-full lg:w-auto overflow-x-auto">
+            <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-lg w-full sm:w-auto overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setActiveTab("board")}
-                className={`px-4 sm:px-5 py-2 rounded text-xs font-bold uppercase tracking-[0.14em] transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === "board"
-                    ? "bg-[#062B63] text-brand-gold shadow-sm"
-                    : "text-slate-700 hover:text-[#062B63]"
+                    ? "bg-[#041633] text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                1. Board of Directors (8)
+                Board of Directors ({groupBoardLeaders.length})
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("csuite")}
-                className={`px-4 sm:px-5 py-2 rounded text-xs font-bold uppercase tracking-[0.14em] transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === "csuite"
-                    ? "bg-[#062B63] text-brand-gold shadow-sm"
-                    : "text-slate-700 hover:text-[#062B63]"
+                    ? "bg-[#041633] text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                2. Group C-Suite Officers (5)
+                C-Suite Officers ({groupCSuiteLeaders.length})
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("directors")}
-                className={`px-4 sm:px-5 py-2 rounded text-xs font-bold uppercase tracking-[0.14em] transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === "directors"
-                    ? "bg-[#062B63] text-brand-gold shadow-sm"
-                    : "text-slate-700 hover:text-[#062B63]"
+                    ? "bg-[#041633] text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                3. Group Directors (16)
+                Group Directors ({groupFunctionalDirectors.length})
               </button>
             </div>
 
             {/* Quick Search Input */}
-            <div className="relative w-full lg:w-72">
+            <div className="relative w-full sm:w-72">
               <input
                 type="text"
-                placeholder="Search leadership by name or role..."
+                placeholder="Search leadership..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#062B63]"
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#041633] focus:bg-white transition-all"
               />
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               {searchQuery && (
@@ -584,43 +592,173 @@ const Leadership: React.FC = () => {
         <div className="max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12">
           {/* TAB 1: BOARD OF DIRECTORS */}
           {activeTab === "board" && (
-            <div className="space-y-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#062B63]">
-                    <ShieldCheck size={14} className="text-brand-gold" />
-                    <span>Apex Governing Body</span>
+            <div className="space-y-12">
+              
+              {/* Highlighted Apex Leadership Spotlight (Founder, Chairman, Group CEO) */}
+              <div className="bg-gradient-to-br from-[#041633] to-[#020b1c] rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-white/10 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-brand-gold block">
+                      Apex Leadership Command
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                      Promoter, Chairman & Group Chief Executive
+                    </h3>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
-                    Board of Directors
-                  </h2>
+                  <span className="text-xs text-slate-300">
+                    Direct Institutional Stewardship
+                  </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-                  Fiduciary trustees responsible for capital allocation, audit compliance, ethical charters, and statutory governance.
-                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* 1. Founder Card */}
+                  <Link
+                    to="/about/founder"
+                    className="p-5 rounded-xl bg-white/5 hover:bg-white/10 border border-brand-gold/40 hover:border-brand-gold transition-all flex flex-col justify-between group"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-800 border border-white/20 shrink-0">
+                          <img
+                            src={getBoardImg("Founder")}
+                            alt="Subransu Mohanty"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-gold block">
+                            Founder & Promoter
+                          </span>
+                          <h4 className="text-base font-bold text-white group-hover:text-brand-gold transition-colors">
+                            Subransu Mohanty
+                          </h4>
+                          <span className="text-[11px] text-slate-300 block">
+                            Executive Director – Mining & Infra
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-white/10">
+                        Founding promoter directing core mining concessions, large-scale EPC infrastructure execution, sovereign technology ventures, and group-wide strategic expansion.
+                      </p>
+                    </div>
+                    <div className="pt-3 flex items-center gap-1.5 text-xs font-bold text-brand-gold group-hover:translate-x-1 transition-transform">
+                      <span>Office of the Founder</span>
+                      <span>→</span>
+                    </div>
+                  </Link>
+
+                  {/* 2. Chairman Card */}
+                  <Link
+                    to="/about/chairman"
+                    className="p-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-brand-gold transition-all flex flex-col justify-between group"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-800 border border-white/20 shrink-0">
+                          <img
+                            src={getBoardImg("Chairman")}
+                            alt="Vikramaditya Singh Rathore"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-gold block">
+                            Board Stewardship
+                          </span>
+                          <h4 className="text-base font-bold text-white group-hover:text-brand-gold transition-colors">
+                            Vikramaditya Singh Rathore
+                          </h4>
+                          <span className="text-[11px] text-slate-300 block">
+                            Chairman of the Board
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-white/10">
+                        Provides overarching governance, macro capital allocation guidance, and institutional stewardship across the conglomerate's multi-sector industrial portfolio.
+                      </p>
+                    </div>
+                    <div className="pt-3 flex items-center gap-1.5 text-xs font-bold text-brand-gold group-hover:translate-x-1 transition-transform">
+                      <span>Office of the Chairman</span>
+                      <span>→</span>
+                    </div>
+                  </Link>
+
+                  {/* 3. Group CEO Card (Elevated prominence) */}
+                  <Link
+                    to="/about/ceo"
+                    className="p-5 rounded-xl bg-white/5 hover:bg-white/10 border border-blue-400/40 hover:border-brand-gold transition-all flex flex-col justify-between group"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-800 border border-white/20 shrink-0">
+                          <img
+                            src={getCSuiteImg("Group CEO")}
+                            alt="Prinseesh Yashraj Pratap"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300 block">
+                            Operational Command
+                          </span>
+                          <h4 className="text-base font-bold text-white group-hover:text-brand-gold transition-colors">
+                            Prinseesh Yashraj Pratap
+                          </h4>
+                          <span className="text-[11px] text-slate-300 block">
+                            Group Chief Executive Officer
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-white/10">
+                        Directs centralized executive operations, project delivery velocity, commercial execution, and inter-subsidiary operational alignment across all core verticals.
+                      </p>
+                    </div>
+                    <div className="pt-3 flex items-center gap-1.5 text-xs font-bold text-blue-300 group-hover:text-brand-gold group-hover:translate-x-1 transition-transform">
+                      <span>Office of the Group CEO</span>
+                      <span>→</span>
+                    </div>
+                  </Link>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {filterLeaders(groupBoardLeaders).map((leader, idx) => renderLeaderCard(leader, idx))}
+              {/* Board Members Directory */}
+              <div className="space-y-6">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 block">
+                      Board Members & Trustees
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                      Fiduciary Board of Directors
+                    </h2>
+                  </div>
+                  <p className="text-xs text-slate-500 max-w-md font-normal">
+                    Independent and executive directors ensuring statutory compliance, audit integrity, and shareholder value.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {filterLeaders(groupBoardLeaders).map((leader, idx) => renderLeaderCard(leader, idx))}
+                </div>
               </div>
+
             </div>
           )}
 
           {/* TAB 2: GROUP C-SUITE OFFICERS */}
           {activeTab === "csuite" && (
-            <div className="space-y-10">
+            <div className="space-y-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#062B63]">
-                    <Briefcase size={14} className="text-brand-gold" />
-                    <span>Group Executive Directorate</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 block">
+                    Executive Directorate
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                     Group C-Suite Officers
                   </h2>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-                  Executive leadership team steering conglomerate operations, commercial strategy, technology architecture, and institutional growth.
+                <p className="text-xs text-slate-500 max-w-md font-normal">
+                  Executive leadership team steering day-to-day conglomerate operations, commercial strategy, technology architecture, and institutional growth.
                 </p>
               </div>
 
@@ -633,19 +771,18 @@ const Leadership: React.FC = () => {
 
           {/* TAB 3: GROUP DIRECTORS */}
           {activeTab === "directors" && (
-            <div className="space-y-10">
+            <div className="space-y-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#062B63]">
-                    <Layers size={14} className="text-brand-gold" />
-                    <span>Group Directors & Execution</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
-                    Group Directors
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 block">
+                    Functional Leadership
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                    Directors of Group Functions
                   </h2>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-                  Group directors leading operational domains across operations, finance, supply chain, risk, legal, human resources, and sustainability.
+                <p className="text-xs text-slate-500 max-w-md font-normal">
+                  Heads of key operational, engineering, legal, supply chain, and compliance divisions across the conglomerate ecosystem.
                 </p>
               </div>
 

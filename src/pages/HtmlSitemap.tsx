@@ -454,7 +454,7 @@ export const HtmlSitemap: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal tracking-tight">
               Institutional HTML Sitemap & Page Index
             </h1>
             <p className="text-slate-600 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
@@ -525,7 +525,7 @@ export const HtmlSitemap: React.FC = () => {
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
-                          <h2 className="text-xl sm:text-2xl font-serif text-[#041633] font-medium">
+                          <h2 className="text-xl sm:text-2xl font-sans text-[#041633] font-medium">
                             {section.category}
                           </h2>
                           <p className="text-xs text-slate-500 mt-0.5">{section.description}</p>
@@ -581,7 +581,7 @@ export const HtmlSitemap: React.FC = () => {
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-lg font-serif text-[#041633] font-medium">
+                <h3 className="text-lg font-sans text-[#041633] font-medium">
                   Verified Corporate Offices & Regional Directorate Footprint
                 </h3>
                 <p className="text-xs text-slate-500">

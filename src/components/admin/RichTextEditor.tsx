@@ -508,7 +508,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
         onKeyUp={saveSelection}
         onSelect={saveSelection}
         style={{ minHeight }}
-        className="p-6 text-neutral-900 leading-relaxed font-sans focus:outline-none rbg-rich-editor-content prose prose-neutral max-w-none prose-headings:font-serif prose-headings:tracking-tight prose-a:text-black prose-a:underline prose-img:rounded-2xl"
+        className="p-6 text-neutral-900 leading-relaxed font-sans focus:outline-none rbg-rich-editor-content prose prose-neutral max-w-none prose-headings:font-sans prose-headings:tracking-tight prose-a:text-black prose-a:underline prose-img:rounded-2xl"
         data-placeholder={placeholder}
       />
 

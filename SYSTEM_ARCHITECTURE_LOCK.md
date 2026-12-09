@@ -79,13 +79,11 @@ The entire application runs on `react-router-dom` v6 with dynamic hydration and 
 
 ## 3. ⚡ BACKEND & API INTEGRATION MATRIX
 
-### A. Dual-Dispatch Transactional Email Engine (`src/utils/emailService.ts`)
-- **Primary Transport**: Formspree Endpoint (`https://formspree.io/f/mqaeveqe`).
-- **Secondary / Backup Transport**: Resend API (`https://api.resend.com/emails`).
-- **Environment Keys** (`.env`):
-  - `VITE_RESEND_API_KEY=your_resend_api_key_here`
+### A. Server-Proxied Transactional Email Engine (`src/utils/emailService.ts`)
+- **Primary Transport**: Server-side proxy (`/api/resend/emails` via Vite dev middleware / Vercel Serverless Function) forwarding to Resend API (`https://api.resend.com/emails`).
+- **Environment Keys** (`.env`, server-side only):
   - `RESEND_API_KEY=your_resend_api_key_here`
-- **Default Sender Domain**: `onboarding@resend.dev` (routing to `info@rashtrabharosagroup.com`).
+- **Default Sender Domain**: `noreply@rashtrabharosagroup.com` (reply-to `info@rashtrabharosagroup.com`).
 
 ### B. Geographic Location & Mapping Embed (`src/components/Footer.tsx`)
 - **Location**: Corporate Headquarters, B1/1-6, Bhimpur, Forest Park, Bhubaneswar, Odisha — 751009, India.
@@ -116,7 +114,7 @@ The entire application runs on `react-router-dom` v6 with dynamic hydration and 
 | `rbg_suppliers_data` | `src/data/tendersData.ts` | Empanelled supplier directory and GSTIN/PAN verification. |
 | `rbg_ats_applications` | `src/data/careersData.ts` | Candidate ATS applications and 5-stage recruitment status. |
 | `rbg_inquiries_data` | `src/pages/Dashboard.tsx` | Central queue of inbound corporate Secretariat inquiries. |
-| `rbg_admin_authenticated` | `src/pages/Dashboard.tsx` | Admin session auth flag (Passkey: `2026`). |
+| Supabase JWT Auth | `src/context/AdminAuthContext.tsx` | Admin authentication strictly via Supabase Auth (`admin_profiles` RBAC). |
 
 ---
 

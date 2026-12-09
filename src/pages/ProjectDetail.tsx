@@ -49,36 +49,36 @@ import { Button } from "@/components/ui/button";
 import MetaTags from "@/components/MetaTags";
 
 // Assets
-import projectHospitalImg from "@/assets/projects/hospital.jpg";
-import projectSarthiImg from "@/assets/projects/Sarthi.jpg";
-import healthcareImg from "@/assets/healthcare.jpg";
-import healthcareHighlightImg from "@/assets/highlights/healthcare-highlight.jpg";
-import technologyImg from "@/assets/technology.jpg";
-import realestateImg from "@/assets/realestate.jpg";
-import soilImg from "@/assets/soil.jpg";
-import agriHighlightImg from "@/assets/highlights/agri-highlight.jpg";
-import miningImg from "@/assets/mining.jpg";
-import miningHighlightImg from "@/assets/highlights/mining-highlight.jpg";
-import mineFieldPhoto1 from "@/assets/projects/MININGING/mines_area-20260923-0001.jpg";
-import mineFieldPhoto2 from "@/assets/projects/MININGING/mines_area-20260923-0002.jpg";
-import mineDumperPhoto3 from "@/assets/projects/MININGING/mines_area-20260923-0003.jpg";
-import mineHaulerPhoto4 from "@/assets/projects/MININGING/mines_area-20260923-0004.jpg";
-import innovexImg from "@/assets/innovex.png";
-import royalbirdsImg from "@/assets/royalbirds.png";
-import hqImg from "@/assets/hq.jpeg";
-import techImg from "@/assets/hq.jpeg";
+import projectHospitalImg from "@/assets/projects/hospital.webp";
+import projectSarthiImg from "@/assets/projects/Sarthi.webp";
+import healthcareImg from "@/assets/healthcare.webp";
+import healthcareHighlightImg from "@/assets/highlights/healthcare-highlight.webp";
+import technologyImg from "@/assets/technology.webp";
+import realestateImg from "@/assets/realestate.webp";
+import soilImg from "@/assets/soil.webp";
+import agriHighlightImg from "@/assets/highlights/agri-highlight.webp";
+import miningImg from "@/assets/mining.webp";
+import miningHighlightImg from "@/assets/highlights/mining-highlight.webp";
+import mineFieldPhoto1 from "@/assets/projects/MININGING/mines_area-20260923-0001.webp";
+import mineFieldPhoto2 from "@/assets/projects/MININGING/mines_area-20260923-0002.webp";
+import mineDumperPhoto3 from "@/assets/projects/MININGING/mines_area-20260923-0003.webp";
+import mineHaulerPhoto4 from "@/assets/projects/MININGING/mines_area-20260923-0004.webp";
+import innovexImg from "@/assets/innovex.webp";
+import royalbirdsImg from "@/assets/royalbirds.webp";
+import hqImg from "@/assets/hq.webp";
+import techImg from "@/assets/hq.webp";
 
 // Reyansh Elanza Dedicated Master Renders & Architectural Floor Plans
-import reyanshElanzaImg from "@/assets/projects/Reyansh Elanza/Reyansh Elanza.png";
-import reyanshMaster3dRender from "@/assets/projects/Reyansh Elanza/Reyansh-Elanza-3d-render.jpg";
-import floorPlanImg from "@/assets/projects/Reyansh Elanza/floor plan.png";
+import reyanshElanzaImg from "@/assets/projects/Reyansh Elanza/Reyansh Elanza.webp";
+import reyanshMaster3dRender from "@/assets/projects/Reyansh Elanza/Reyansh-Elanza-3d-render.webp";
+import floorPlanImg from "@/assets/projects/Reyansh Elanza/floor plan.webp";
 
 // Agriculture Authentic Photography
-import agriFieldPhoto2 from "@/assets/projects/Agriculture/agriplastindia-20260923-0002.jpg";
-import agriFieldPhoto3 from "@/assets/projects/Agriculture/agriplastindia-20260923-0003.jpg";
-import agriFieldPhoto4 from "@/assets/projects/Agriculture/agriplastindia-20260923-0004.jpg";
-import agriFieldPhoto5 from "@/assets/projects/Agriculture/agriplastindia-20260923-0005.jpg";
-import agriFieldPhoto6 from "@/assets/projects/Agriculture/agriplastindia-20260923-0006.jpg";
+import agriFieldPhoto2 from "@/assets/projects/Agriculture/agriplastindia-20260923-0002.webp";
+import agriFieldPhoto3 from "@/assets/projects/Agriculture/agriplastindia-20260923-0003.webp";
+import agriFieldPhoto4 from "@/assets/projects/Agriculture/agriplastindia-20260923-0004.webp";
+import agriFieldPhoto5 from "@/assets/projects/Agriculture/agriplastindia-20260923-0005.webp";
+import agriFieldPhoto6 from "@/assets/projects/Agriculture/agriplastindia-20260923-0006.webp";
 
 export interface ProjectDossier {
   id: string;

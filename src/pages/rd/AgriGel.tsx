@@ -35,7 +35,7 @@ const AgriGel: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
             Sovereign R&D Venture • RashBhar Soil & Soul
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light text-[#041633] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light text-[#041633] tracking-tight">
             <strong className="font-semibold">AgriGel™</strong> Biodegradable Soil Hydrogel
           </h1>
           <p className="text-sm sm:text-base lg:text-lg font-medium text-slate-600 uppercase tracking-[0.14em]">
@@ -57,15 +57,15 @@ const AgriGel: React.FC = () => {
         </div>
 
         {/* Full-Width Lead Editorial Pull-Quote */}
-        <blockquote className="w-full font-serif italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
+        <blockquote className="w-full font-sans italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
           “Water is the lifeblood of agrarian Bharat. Preserving every raindrop at the root zone is the foundation of national food security and farmer dignity.”
         </blockquote>
 
-        {/* Full-Width Narrative Chapter 1 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 01</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               The Challenge of Rainfed Farming
             </h3>
           </div>
@@ -80,11 +80,11 @@ const AgriGel: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 2 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 02</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               40% to 50% Irrigation Reduction & Root-Zone Microclimate
             </h3>
           </div>
@@ -99,11 +99,11 @@ const AgriGel: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 3 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 03</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               100% Biodegradable & Safe for Soil Biomes
             </h3>
           </div>

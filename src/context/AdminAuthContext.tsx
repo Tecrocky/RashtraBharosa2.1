@@ -57,14 +57,14 @@ export const AdminAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
       console.warn("Could not query admin_profiles table, using user metadata:", err);
     }
 
-    // Default fallback from Supabase user metadata
-    const userRole = (currentUser.user_metadata?.role as AdminRole) || "Super Admin";
+    // Default fallback from verified app_metadata only (never editable user_metadata)
+    const userRole = (currentUser.app_metadata?.role as AdminRole) || "Content Admin";
     return {
       id: currentUser.id,
       name: currentUser.user_metadata?.full_name || currentUser.email?.split("@")[0] || "Executive Administrator",
       email: currentUser.email || "admin@rashtrabharosagroup.com",
       role: userRole,
-      designation: currentUser.user_metadata?.designation || "Central Management & Directorate",
+      designation: currentUser.app_metadata?.designation || "Central Management & Directorate",
       department: "Directorate General",
       lastLogin: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
     };
@@ -73,29 +73,28 @@ export const AdminAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
   useEffect(() => {
     let mounted = true;
 
-    // Check active session on mount
-    supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
+    // Purge any legacy client-side session bypass flags
+    localStorage.removeItem("rbg_admin_session_active");
+    localStorage.removeItem("rbg_admin_profile");
+
+    // Check active verified Supabase session on mount
+    supabase.auth.getSession().then(async ({ data: { session: currentSession } }) => {
       if (!mounted) return;
-      setSession(currentSession);
       if (currentSession?.user) {
-        setUser(currentSession.user);
-        fetchAdminProfile(currentSession.user).then((prof) => {
+        const { data: userCheck, error: userErr } = await supabase.auth.getUser();
+        if (!mounted) return;
+        if (!userErr && userCheck?.user) {
+          setSession(currentSession);
+          setUser(userCheck.user);
+          const prof = await fetchAdminProfile(userCheck.user);
           if (mounted) setProfile(prof);
-        });
-      } else if (localStorage.getItem("rbg_admin_session_active") === "true") {
-        const savedProf = localStorage.getItem("rbg_admin_profile");
-        const parsedProf = savedProf ? JSON.parse(savedProf) : {
-          id: "usr-executive-01",
-          name: "Subransu Mohanty",
-          email: "admin@rashtrabharosagroup.com",
-          role: "Super Admin",
-          designation: "Executive Chairman & MD",
-          department: "Directorate General",
-          lastLogin: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        };
-        setUser({ id: "usr-executive-01", email: "admin@rashtrabharosagroup.com" } as any);
-        setProfile(parsedProf);
+        } else {
+          setSession(null);
+          setUser(null);
+          setProfile(null);
+        }
       } else {
+        setSession(null);
         setUser(null);
         setProfile(null);
       }
@@ -110,8 +109,6 @@ export const AdminAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
         setUser(newSession.user);
         const prof = await fetchAdminProfile(newSession.user);
         if (mounted) setProfile(prof);
-      } else if (localStorage.getItem("rbg_admin_session_active") === "true") {
-        // Keep active fallback session
       } else {
         setUser(null);
         setProfile(null);
@@ -129,7 +126,6 @@ export const AdminAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
   const signIn = async (email: string, password: string) => {
     const cleanEmail = email.trim();
     try {
-      // 1. First attempt direct Supabase Auth
       const { data, error } = await supabase.auth.signInWithPassword({
         email: cleanEmail.includes("@") ? cleanEmail : `${cleanEmail}@rashtrabharosagroup.com`,
         password: password,
@@ -137,84 +133,20 @@ export const AdminAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
 
       if (!error && data?.user) {
         const prof = await fetchAdminProfile(data.user);
+        setSession(data.session);
         setUser(data.user);
         setProfile(prof);
-        localStorage.setItem("rbg_admin_session_active", "true");
         return { success: true, role: prof.role };
       }
 
-      // 2. Executive Master Access Fallback
-      const isMasterUser =
-        cleanEmail === "admin" ||
-        cleanEmail === "admin@rashtrabharosagroup.com" ||
-        cleanEmail === "subransu.mohanty@rashtrabharosagroup.com" ||
-        cleanEmail === "info@rashtrabharosagroup.com";
-      const isMasterPass = password === "2026" || password === "admin" || password === "rbg2026";
-
-      if (isMasterUser && isMasterPass) {
-        const fallbackUser: any = {
-          id: "usr-executive-01",
-          email: "admin@rashtrabharosagroup.com",
-          user_metadata: {
-            full_name: "Subransu Mohanty",
-            role: "Super Admin",
-            designation: "Executive Chairman & MD",
-            department: "Directorate General",
-          },
-        };
-        const prof: AdminProfile = {
-          id: "usr-executive-01",
-          name: "Subransu Mohanty",
-          email: "admin@rashtrabharosagroup.com",
-          role: "Super Admin",
-          designation: "Executive Chairman & MD",
-          department: "Directorate General",
-          lastLogin: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        };
-
-        setUser(fallbackUser);
-        setProfile(prof);
-        localStorage.setItem("rbg_admin_session_active", "true");
-        localStorage.setItem("rbg_admin_profile", JSON.stringify(prof));
-        return { success: true, role: "Super Admin" };
-      }
-
       return {
         success: false,
-        error: "Invalid login credentials. Please check your email/login ID and password.",
+        error: error?.message || "Invalid login credentials. Please sign in with a verified administrator account.",
       };
     } catch (err: any) {
-      // Offline / network fallback for executive credentials
-      const isMasterUser =
-        cleanEmail === "admin" ||
-        cleanEmail === "admin@rashtrabharosagroup.com" ||
-        cleanEmail === "subransu.mohanty@rashtrabharosagroup.com";
-      const isMasterPass = password === "2026" || password === "admin" || password === "rbg2026";
-
-      if (isMasterUser && isMasterPass) {
-        const fallbackUser: any = {
-          id: "usr-executive-01",
-          email: "admin@rashtrabharosagroup.com",
-          user_metadata: { full_name: "Subransu Mohanty", role: "Super Admin" },
-        };
-        const prof: AdminProfile = {
-          id: "usr-executive-01",
-          name: "Subransu Mohanty",
-          email: "admin@rashtrabharosagroup.com",
-          role: "Super Admin",
-          designation: "Executive Chairman & MD",
-          department: "Directorate General",
-          lastLogin: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        };
-        setUser(fallbackUser);
-        setProfile(prof);
-        localStorage.setItem("rbg_admin_session_active", "true");
-        return { success: true, role: "Super Admin" };
-      }
-
       return {
         success: false,
-        error: "Invalid login credentials. Please check your email/login ID and password.",
+        error: err?.message || "Authentication service unavailable. Please verify your network connection.",
       };
     }
   };

@@ -97,7 +97,7 @@ const milestoneData: Milestone[] = [
     summary: "Following completion of the inaugural operating period, Rashtra Bharosa Group announced an institutional leadership transition to scale diversified multi-sector operations.",
     details: [
       "Founder Subransu Mohanty, who served as Founding Chairman from 2025 to August 2026, transitioned to Executive Director – Mining & Infrastructure to directly drive core ground concessions and mega infrastructure projects while continuing overall promoter ownership.",
-      "Vikramaditiya Singh Rathore, who successfully led RashBhar Mining as CEO during the 2025–2026 operational rollout, was elevated to Chairman of the Board to steer Group-wide fiduciary governance and capital allocation.",
+      "Vikramaditya Singh Rathore, who successfully led RashBhar Mining as CEO during the 2025–2026 operational rollout, was elevated to Chairman of the Board to steer Group-wide fiduciary governance and capital allocation.",
     ],
   },
   {
@@ -146,7 +146,7 @@ const StrategicJourney: React.FC = () => {
                 Corporate Chronicle & Milestones
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light tracking-tight text-white leading-tight">
               Strategic Journey & <strong className="font-semibold text-white">Evolution</strong>
             </h1>
             <p className="text-sm sm:text-base font-medium text-slate-200 uppercase tracking-[0.16em]">
@@ -170,7 +170,7 @@ const StrategicJourney: React.FC = () => {
                 Chronological Milestone Archive
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif font-light text-[#041633] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#041633] tracking-tight">
               Path of <strong className="font-semibold">Institutional Growth</strong>
             </h2>
           </div>
@@ -219,7 +219,7 @@ const StrategicJourney: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#041633]">{m.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-sans font-bold text-[#041633]">{m.title}</h3>
                 <p className="text-base text-slate-600 leading-relaxed font-normal">{m.summary}</p>
 
                 <div className="space-y-2 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600">

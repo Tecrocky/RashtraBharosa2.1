@@ -106,7 +106,7 @@
 
 ## 7. 🔒 ACCESS PASSKEYS & CREDENTIALS RECORD
 
-- **Executive Management Dashboard URL**: `/dashboard` (or `/admin`)
-- **Executive Security Passkey / PIN**: `2026`
-- **Resend API Live Key**: Managed via `.env` (`VITE_RESEND_API_KEY`)
-- **Formspree Endpoint ID**: `mqaeveqe` (`https://formspree.io/f/mqaeveqe`)
+- **Executive Management Dashboard URL**: `/admin/login` (Authenticated via Supabase Auth)
+- **Executive Security Passkey / PIN**: Managed securely via Supabase Auth (`admin_profiles`) — hardcoded PINs removed
+- **Resend API Live Key**: Server-side only via `.env` (`RESEND_API_KEY`, never `VITE_`)
+- **Formspree Endpoint**: Deprecated in favor of authenticated server proxy (`/api/resend/emails`)

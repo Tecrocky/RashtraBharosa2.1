@@ -20,15 +20,15 @@ import AboutSubnav from "@/components/about/AboutSubnav";
 import { Button } from "@/components/ui/button";
 
 // Assets
-import hqImg from "@/assets/hq.jpeg";
+import hqImg from "@/assets/hq.webp";
 import odishaHeroVideo from "@/assets/VIDEOS/odisha-hero.mp4";
-import miningImg from "@/assets/mining.jpg";
-import infraImg from "@/assets/innovex.png";
-import healthImg from "@/assets/healthcare.jpg";
-import techImg from "@/assets/technology.jpg";
-import soilImg from "@/assets/soil.jpg";
-import realestateImg from "@/assets/realestate.jpg";
-import royalbirdsImg from "@/assets/royalbirds.png";
+import miningImg from "@/assets/mining.webp";
+import infraImg from "@/assets/innovex.webp";
+import healthImg from "@/assets/healthcare.webp";
+import techImg from "@/assets/technology.webp";
+import soilImg from "@/assets/soil.webp";
+import realestateImg from "@/assets/realestate.webp";
+import royalbirdsImg from "@/assets/royalbirds.webp";
 import logoImg from "@/assets/logo.png";
 
 interface Entity {
@@ -198,7 +198,7 @@ const GroupStructure: React.FC = () => {
                 Organizational Hierarchy & Portfolio
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light tracking-tight text-white leading-tight">
               Group Structure & <strong className="font-semibold text-white">Conglomerate Architecture</strong>
             </h1>
             <p className="text-sm sm:text-base font-medium text-slate-200 uppercase tracking-[0.16em]">
@@ -231,7 +231,7 @@ const GroupStructure: React.FC = () => {
                 Interactive Corporate Constellation
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif font-light text-[#041633] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#041633] tracking-tight">
               The Connected Ecosystem of <strong className="font-semibold">Rashtra Bharosa</strong>
             </h2>
             <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">

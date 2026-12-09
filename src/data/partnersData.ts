@@ -1,19 +1,19 @@
 // Official Rashtra Bharosa Group Strategic Alliances, Investments & Partnerships Data
 
-import adaniLogo from "@/assets/ventures/Adani.png";
-import apolloLogo from "@/assets/ventures/ApolloHospitalsGroup.png";
-import ltLogo from "@/assets/ventures/ltgroup.png";
-import imiLogo from "@/assets/ventures/imi.png";
-import mahindraLogo from "@/assets/ventures/MahindraGroup.png";
-import nabardLogo from "@/assets/ventures/NABARD.png";
-import omfedLogo from "@/assets/ventures/omfed.png";
-import ongcLogo from "@/assets/ventures/ONGC.png";
-import rblLogo from "@/assets/ventures/rbl.png";
+import adaniLogo from "@/assets/ventures/Adani.webp";
+import apolloLogo from "@/assets/ventures/ApolloHospitalsGroup.webp";
+import ltLogo from "@/assets/ventures/ltgroup.webp";
+import imiLogo from "@/assets/ventures/imi.webp";
+import mahindraLogo from "@/assets/ventures/MahindraGroup.webp";
+import nabardLogo from "@/assets/ventures/NABARD.webp";
+import omfedLogo from "@/assets/ventures/omfed.webp";
+import ongcLogo from "@/assets/ventures/ONGC.webp";
+import rblLogo from "@/assets/ventures/rbl.webp";
 import adityaLogo from "@/assets/ventures/Strategic partnership/aditya-logo.png";
-import vanshikaLogo from "@/assets/ventures/Strategic partnership/VANSHIKA CORP..png";
-import veraLogo from "@/assets/ventures/Strategic partnership/vera.png";
-import rajputLogo from "@/assets/ventures/Strategic partnership/rajput group.png";
-import saeshaLogo from "@/assets/ventures/Where we invested/saesha.png";
+import vanshikaLogo from "@/assets/ventures/Strategic partnership/VANSHIKA CORP..webp";
+import veraLogo from "@/assets/ventures/Strategic partnership/vera.webp";
+import rajputLogo from "@/assets/ventures/Strategic partnership/rajput group.webp";
+import saeshaLogo from "@/assets/ventures/Where we invested/saesha.webp";
 
 export interface PartnerCardEntity {
   id: string;

@@ -47,7 +47,7 @@ export const AdminProtectedRoute: React.FC<AdminProtectedRouteProps> = ({
           <span className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-[10px] font-mono uppercase tracking-widest inline-block font-bold">
             Access Restricted (403)
           </span>
-          <h1 className="text-xl font-serif font-bold text-neutral-900">
+          <h1 className="text-xl font-sans font-bold text-neutral-900">
             Unauthorized Access
           </h1>
           <p className="text-xs text-neutral-600 leading-relaxed">

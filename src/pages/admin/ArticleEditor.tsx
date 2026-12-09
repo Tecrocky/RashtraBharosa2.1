@@ -658,7 +658,7 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
               </div>
 
               {/* Title */}
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold text-neutral-900 leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-sans font-bold text-neutral-900 leading-tight">
                 {title || "Untitled Corporate Article"}
               </h1>
 
@@ -682,7 +682,7 @@ export const ArticleEditor: React.FC<ArticleEditorProps> = ({
 
               {/* Article Content Render */}
               <div
-                className="prose prose-neutral max-w-none prose-headings:font-serif prose-headings:tracking-tight pt-4"
+                className="prose prose-neutral max-w-none prose-headings:font-sans prose-headings:tracking-tight pt-4"
                 dangerouslySetInnerHTML={{ __html: content || "<p>No content written yet.</p>" }}
               />
 

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 // Assets
 import infraVideo from "@/assets/VIDEOS/Real estate video.mp4";
 import realEstateLogo from "@/assets/Subsidiary-logos/realestate-logo.png";
-import realEstateImg from "@/assets/realestate.jpg";
+import realEstateImg from "@/assets/realestate.webp";
 
 // Dynamic Glob Imports directly from user-managed RashBhar Real Estate directory
 const realEstateImages = import.meta.glob<{ default: string }>(
@@ -87,7 +87,7 @@ const RealEstateLeadership: React.FC = () => {
                 />
               </div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-black/40 text-brand-gold border border-white/20 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
                 <span>Executive Command & Leadership</span>
               </div>
             </div>

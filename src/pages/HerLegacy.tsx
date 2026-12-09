@@ -5,7 +5,7 @@ import MetaTags from "@/components/MetaTags";
 import memorialPortrait from "@/assets/Her legacy/vedanshii ma'am memorial.png";
 import corporatePortrait from "@/assets/Her legacy/vedanshii ma'am Corporate Picture.jpeg";
 import graduationPhoto from "@/assets/Her legacy/Vedanshii mems graduation picture.avif";
-import memoryPhoto from "@/assets/Her legacy/Her memory with us.jpeg";
+import memoryPhoto from "@/assets/Her legacy/Her memory with us.webp";
 import signatureImg from "@/assets/Her legacy/Vedanshii ma'am's signature.png";
 import legacyVideo from "@/assets/Her legacy/vedanshi ma'am video.mp4";
 
@@ -19,7 +19,7 @@ const HerLegacy: React.FC = () => {
       badge: "ACADEMIC FOUNDATIONS & SCHOLARSHIP",
       title: "Intellectual Rigor & Spatial Philosophy",
       content: (
-        <div className="space-y-5 text-slate-200 font-light text-base sm:text-lg leading-relaxed font-serif">
+        <div className="space-y-5 text-slate-200 font-light text-base sm:text-lg leading-relaxed font-sans">
           <p>
             Dr. Vedanshii Verma’s foundational worldview was built on deep intellectual curiosity and architectural discipline, beginning her academic journey at <strong className="text-white font-medium">Amity International School</strong>.
           </p>
@@ -40,11 +40,11 @@ const HerLegacy: React.FC = () => {
       badge: "EXECUTIVE STEWARDSHIP & ENTERPRISE",
       title: "Visionary Industry & Transnational Leadership",
       content: (
-        <div className="space-y-5 text-slate-200 font-light text-base sm:text-lg leading-relaxed font-serif">
+        <div className="space-y-5 text-slate-200 font-light text-base sm:text-lg leading-relaxed font-sans">
           <p>
             Her executive career was defined by hands-on operational mastery, strategic fearlessness, and long-horizon institutional planning. Stepping into industrial manufacturing as a <strong className="text-white font-medium">Manufacturing Supervisor at Verma Cement (2013)</strong>, she swiftly scaled to executive governance across <strong className="text-white font-medium">Verma Group Corporation Limited</strong>:
           </p>
-          <ul className="space-y-2.5 border-l-2 border-[#C8A059]/60 pl-5 text-base text-slate-200 font-serif">
+          <ul className="space-y-2.5 border-l-2 border-[#C8A059]/60 pl-5 text-base text-slate-200 font-sans">
             <li><strong className="text-[#C8A059] font-mono text-sm">2014:</strong> Project Development Manager → Director of Operations</li>
             <li><strong className="text-[#C8A059] font-mono text-sm">2016 – 2023:</strong> Chief Executive Officer (CEO)</li>
             <li><strong className="text-[#C8A059] font-mono text-sm">2023 – 2025:</strong> Chairperson & Managing Director (CMD)</li>
@@ -100,10 +100,10 @@ const HerLegacy: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C8A059]/10 border border-[#C8A059]/30 text-[11px] uppercase tracking-[0.3em] text-[#C8A059] font-semibold">
             <span>In Eternal Memory</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-serif tracking-[0.08em] text-[#F5F2EC] uppercase font-normal">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans tracking-[0.08em] text-[#F5F2EC] uppercase font-normal">
             DR. VEDANSHII VERMA
           </h1>
-          <p className="text-base sm:text-xl font-serif italic text-[#C8A059] max-w-2xl mx-auto font-light">
+          <p className="text-base sm:text-xl font-sans italic text-[#C8A059] max-w-2xl mx-auto font-light">
             “A visionary architect of institutions, champion of human dignity, and eternal soul of our collective purpose.”
           </p>
         </div>
@@ -118,7 +118,7 @@ const HerLegacy: React.FC = () => {
             THE ARCHITECT OF PURPOSE
           </span>
         </div>
-        <div className="space-y-6 text-slate-200 font-light text-base sm:text-lg leading-relaxed font-serif text-justify">
+        <div className="space-y-6 text-slate-200 font-light text-base sm:text-lg leading-relaxed font-sans text-justify">
           <p>
             Dr. Vedanshii Verma was a transformative industrialist, visionary investor, and noble philanthropist whose life and work redefined corporate stewardship. Born into the distinguished Verma family of Uttar Pradesh as the eldest daughter of V.K. Verma and Shurishri Verma, she dedicated her journey to upholding uncompromised integrity, rigorous enterprise discipline, and profound social upliftment.
           </p>
@@ -136,7 +136,7 @@ const HerLegacy: React.FC = () => {
       >
         {/* Minimalist Category Tag */}
         <div className="flex items-center gap-3 pb-4 border-b border-white/10 mb-10">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#C8A059] animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#C8A059]" />
           <span className="text-xs uppercase tracking-[0.25em] text-[#C8A059] font-bold">
             {slides[currentSlide].badge}
           </span>
@@ -149,7 +149,7 @@ const HerLegacy: React.FC = () => {
         >
           {/* Left: Text Information */}
           <div className="lg:col-span-7 space-y-6">
-            <h3 className="text-2xl sm:text-4xl font-serif text-[#F5F2EC] font-normal tracking-wide">
+            <h3 className="text-2xl sm:text-4xl font-sans text-[#F5F2EC] font-normal tracking-wide">
               {slides[currentSlide].title}
             </h3>
             {slides[currentSlide].content}
@@ -164,7 +164,7 @@ const HerLegacy: React.FC = () => {
                 className="w-full h-auto max-h-[480px] object-cover object-top rounded-lg shadow-xl transition-transform duration-700 hover:scale-[1.02]"
               />
             </div>
-            <p className="text-xs font-serif italic text-slate-400 mt-3.5 text-center">
+            <p className="text-xs font-sans italic text-slate-400 mt-3.5 text-center">
               {slides[currentSlide].photoCaption}
             </p>
           </div>
@@ -221,15 +221,15 @@ const HerLegacy: React.FC = () => {
           </div>
 
           <div className="space-y-8 text-center">
-            <p className="text-2xl sm:text-4xl md:text-4xl font-serif text-[#C8A059] leading-snug font-normal">
+            <p className="text-2xl sm:text-4xl md:text-4xl font-sans text-[#C8A059] leading-snug font-normal">
               “If I die tomorrow, don’t let this vision die with me.”
             </p>
 
-            <p className="text-lg sm:text-2xl text-[#F5F2EC] font-serif italic leading-relaxed font-light max-w-3xl mx-auto">
+            <p className="text-lg sm:text-2xl text-[#F5F2EC] font-sans italic leading-relaxed font-light max-w-3xl mx-auto">
               “We may not be able to help every child, but together we can change the life of one — and that one life can change the world. Every child deserves dignity, quality education, unconditional love, and the opportunity to dream. A disability must never become a barrier to their destiny; it should only remind us of our sacred duty to stand beside them.”
             </p>
 
-            <p className="text-base sm:text-xl text-slate-300 font-serif leading-relaxed font-light max-w-3xl mx-auto">
+            <p className="text-base sm:text-xl text-slate-300 font-sans leading-relaxed font-light max-w-3xl mx-auto">
               “If you ever wish to remember me, don’t remember my name, my face, or my achievements. Remember this mission. Continue the work. Protect these children. Give them the future they deserve. A vision only dies when people stop believing in it. Don’t let ours die.”
             </p>
           </div>
@@ -241,7 +241,7 @@ const HerLegacy: React.FC = () => {
               alt="Dr. Vedanshii Verma Signature"
               className="h-28 sm:h-36 w-auto object-contain invert opacity-95 transition-opacity hover:opacity-100"
             />
-            <p className="text-sm font-serif uppercase tracking-[0.25em] text-[#C8A059] mt-4 font-semibold">
+            <p className="text-sm font-sans uppercase tracking-[0.25em] text-[#C8A059] mt-4 font-semibold">
               Dr. Vedanshii Verma
             </p>
           </div>
@@ -267,7 +267,7 @@ const HerLegacy: React.FC = () => {
 
         {/* Closing Solemn Vow */}
         <div className="max-w-3xl mx-auto pt-10 border-t border-white/10 space-y-4">
-          <p className="text-base sm:text-xl font-serif italic text-slate-200 leading-relaxed font-light">
+          <p className="text-base sm:text-xl font-sans italic text-slate-200 leading-relaxed font-light">
             “Her courage, intellect, and compassion remain forever etched into the foundations, structures, and conscience of the Rashtra Bharosa Group.”
           </p>
           <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C8A059] to-transparent mx-auto mt-6" />

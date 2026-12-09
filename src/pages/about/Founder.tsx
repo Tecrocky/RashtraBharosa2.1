@@ -4,7 +4,7 @@ import MetaTags from "@/components/MetaTags";
 
 // Master Video & Assets
 import odishaHeroVideo from "@/assets/VIDEOS/odisha-hero.mp4";
-import founderImg from "@/assets/leadership/group/Subransu-abt.jpeg";
+import founderImg from "@/assets/leadership/group/Subransu-abt.webp";
 import founderSignImg from "@/assets/sign/founder-sign.png";
 
 const Founder: React.FC = () => {
@@ -44,7 +44,7 @@ const Founder: React.FC = () => {
                 Office of the Founder
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light tracking-tight text-white leading-tight">
               <strong className="font-semibold text-white">Subransu Mohanty</strong>
             </h1>
             <p className="text-sm sm:text-base font-medium text-slate-200 uppercase tracking-[0.16em]">
@@ -73,7 +73,7 @@ const Founder: React.FC = () => {
             <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
               Founder & Promoter
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium text-[#041633]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium text-[#041633]">
               Subransu Mohanty
             </h2>
             <p className="text-sm sm:text-base text-slate-500 uppercase tracking-[0.16em]">
@@ -83,15 +83,15 @@ const Founder: React.FC = () => {
         </div>
 
         {/* Full-Width Lead Editorial Pull-Quote */}
-        <blockquote className="w-full font-serif italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
+        <blockquote className="w-full font-sans italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
           “Business can create financial wealth, but an enduring institution must create sovereign capability, local opportunity, and long-term societal progress.”
         </blockquote>
 
-        {/* Full-Width Narrative Chapter 1 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 01</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               The Founder Behind Rashtra Bharosa
             </h3>
           </div>
@@ -106,11 +106,11 @@ const Founder: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 2 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 02</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               The Thesis of Enterprise & Integrated Scale
             </h3>
           </div>
@@ -125,11 +125,11 @@ const Founder: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 3 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 03</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               A Commitment Rooted in Odisha & Eastern India
             </h3>
           </div>
@@ -150,7 +150,7 @@ const Founder: React.FC = () => {
               className="h-14 w-auto object-contain mix-blend-multiply opacity-90"
             />
             <div>
-              <div className="font-serif font-semibold text-xl text-[#041633]">Subransu Mohanty</div>
+              <div className="font-sans font-semibold text-xl text-[#041633]">Subransu Mohanty</div>
               <div className="text-xs sm:text-sm text-slate-500 uppercase tracking-wider">Founder & Promoter • Rashtra Bharosa Group</div>
             </div>
           </div>

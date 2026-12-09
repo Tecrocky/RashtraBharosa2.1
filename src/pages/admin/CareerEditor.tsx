@@ -565,7 +565,7 @@ export const CareerEditor: React.FC<CareerEditorProps> = ({
               <span className="px-2.5 py-1 rounded-full bg-neutral-100 text-xs font-mono font-bold uppercase text-neutral-700">
                 {id} • {company}
               </span>
-              <h1 className="text-2xl font-serif font-bold text-neutral-900 mt-2">{title || "Untitled Job"}</h1>
+              <h1 className="text-2xl font-sans font-bold text-neutral-900 mt-2">{title || "Untitled Job"}</h1>
               <p className="text-xs text-neutral-500 font-mono mt-1">
                 {city}, {state} • {employmentType} • {workplaceType} • Deadline: {deadline}
               </p>

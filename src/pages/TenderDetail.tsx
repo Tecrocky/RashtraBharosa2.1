@@ -53,10 +53,12 @@ import logo from "@/assets/logo.png";
 import tendersHeroVideo from "@/assets/VIDEOS/Tenders & Opportunities.mp4";
 import { generateReferenceId, dispatchConfirmationNotification } from "@/lib/trackingService";
 import { getTenderBySlug, submitTenderBid } from "@/services/cmsService";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import MetaTags from "@/components/MetaTags";
 
 const TenderDetail: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const params = useParams<{ slug?: string; id?: string }>();
+  const slug = params.slug || params.id;
   const [searchParams] = useSearchParams();
   const shouldOpenApply = searchParams.get("action") === "apply";
 
@@ -572,7 +574,7 @@ const TenderDetail: React.FC = () => {
               {/<[a-z][\s\S]*>/i.test(tender.scopeSummary || "") ? (
                 <div
                   className="prose prose-sm max-w-none text-sm text-slate-600 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: tender.scopeSummary }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(tender.scopeSummary) }}
                 />
               ) : (
                 <p className="text-sm text-slate-600 leading-relaxed">

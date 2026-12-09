@@ -30,20 +30,18 @@ import agriVideo from "@/assets/VIDEOS/Agricultural land cinematic beauty.mp4";
 import realestateVideo from "@/assets/VIDEOS/Real estate video.mp4";
 import capitalVideo from "@/assets/VIDEOS/Capital.mp4";
 
-import healthcareImg from "@/assets/healthcare.jpg";
-import technologyImg from "@/assets/technology.jpg";
-import realestateImg from "@/assets/realestate.jpg";
-import soilImg from "@/assets/soil.jpg";
-import miningImg from "@/assets/mining.jpg";
-import founderImg from "@/assets/leadership/group/founder-corporate.jpg";
-import founderSignImg from "@/assets/sign/founder-sign.png";
-import hqImg from "@/assets/hq.jpeg";
-import projectHospitalImg from "@/assets/projects/hospital.jpg";
-import miningHighlightImg from "@/assets/highlights/mining-highlight.jpg";
-import groupLeadersImg from "@/assets/highlights/photos/group leaders.jpeg";
-import agriHighlightImg from "@/assets/highlights/agri-highlight.jpg";
-import innovexImg from "@/assets/innovex.png";
-import royalbirdsImg from "@/assets/royalbirds.png";
+import healthcareImg from "@/assets/healthcare.webp";
+import technologyImg from "@/assets/technology.webp";
+import realestateImg from "@/assets/realestate.webp";
+import soilImg from "@/assets/soil.webp";
+import miningImg from "@/assets/mining.webp";
+import hqImg from "@/assets/hq.webp";
+import projectHospitalImg from "@/assets/projects/hospital.webp";
+import miningHighlightImg from "@/assets/highlights/mining-highlight.webp";
+import groupLeadersImg from "@/assets/highlights/photos/group leaders.webp";
+import agriHighlightImg from "@/assets/highlights/agri-highlight.webp";
+import innovexImg from "@/assets/innovex.webp";
+import royalbirdsImg from "@/assets/royalbirds.webp";
 
 const heroSectors = [
   {
@@ -226,66 +224,66 @@ const Home = () => {
       <SubsidiariesMarquee />
 
       {/* =========================================================================
-          02. FOUNDER & LEADERSHIP SPOTLIGHT (100% Full-Bleed Magazine Editorial Layout)
+          02. INSTITUTIONAL FOUNDATION & EXECUTIVE CHARTER
           ========================================================================= */}
-      <section className="relative w-full min-h-[85vh] lg:min-h-screen flex items-stretch bg-[#041633] text-white border-b border-white/10 overflow-hidden" id="leadership">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-full">
-          
-          {/* Left: 100% Full-Bleed Executive Portrait (Zero Margins / Zero White Space) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-5 relative min-h-[480px] lg:min-h-full flex items-stretch overflow-hidden bg-[#020B18]"
-          >
-            <img
-              src={founderImg}
-              alt="Subransu Mohanty - Founder of Rashtra Bharosa Group"
-              className="w-full h-full object-cover object-top absolute inset-0"
-            />
-            {/* Subtle Gradient Overlays for Seamless Blending */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-transparent to-transparent lg:hidden z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#041633] hidden lg:block z-10" />
-          </motion.div>
-
-          {/* Right: Editorial Quote & Perspective Container */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-16 lg:py-24 space-y-8 relative z-20 bg-[#041633]"
-          >
-            <div className="space-y-6">
-              <div className="text-4xl lg:text-5xl text-brand-gold font-serif leading-none select-none">“</div>
-              <blockquote className="text-lg sm:text-xl lg:text-2xl text-slate-100 leading-relaxed font-light italic -mt-4 font-serif">
-                Rashtra Bharosa Group was founded on the conviction that building enduring institutions requires patience, operational discipline, and an unshakeable commitment to Bharat's self-reliance. We do not chase speculative trends. We invest directly in the critical backbone of the economy—from extracting vital minerals responsibly to creating accessible tertiary healthcare, sovereign artificial intelligence, and sustainable agrarian systems.
-              </blockquote>
-
-              <div className="pt-6 border-t border-white/15 flex flex-wrap items-end justify-between gap-6">
-                <div className="space-y-2">
-                  {/* Founder Signature */}
-                  <img
-                    src={founderSignImg}
-                    alt="Subransu Mohanty Signature"
-                    className="h-12 sm:h-14 w-auto object-contain invert opacity-90"
-                  />
-                  <div>
-                    <h3 className="font-bold text-lg text-white uppercase tracking-tight">Subransu Mohanty</h3>
-                    <p className="text-xs text-slate-300 font-medium">Founder, Rashtra Bharosa Group</p>
-                  </div>
-                </div>
-                <Link
-                  to="/about/founder"
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#041633] bg-brand-gold hover:bg-[#c99516] px-5 py-2.5 rounded-md shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
-                >
-                  <span>Office of the Founder</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
+      <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#041633] text-white border-b border-white/10" id="vision">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center gap-2.5 justify-center">
+              <span className="w-6 h-[2px] bg-brand-gold"></span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
+                Institutional Vision & Governance Philosophy
+              </span>
+              <span className="w-6 h-[2px] bg-brand-gold"></span>
             </div>
-          </motion.div>
+
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white leading-relaxed font-sans">
+              “Building enduring institutions requires <span className="font-bold text-brand-gold">patient capital</span>, operational discipline, and an unshakeable commitment to national self-reliance.”
+            </h2>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+              Rashtra Bharosa Group deploys strategic resources directly into critical core sectors—natural resources extraction, heavy civil infrastructure, tertiary healthcare, sovereign artificial intelligence, precision agriculture, sustainable real estate, and strategic growth capital. We build real, productive infrastructure engineered to serve Bharat for generations.
+            </p>
+
+            <div className="pt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs uppercase tracking-widest text-slate-400">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
+                Fiduciary Responsibility
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-400"></span>
+                Zero-Harm Operational Culture
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                National Value Creation
+              </span>
+            </div>
+
+            <div className="pt-4 flex flex-wrap justify-center gap-4">
+              <Link
+                to="/about/founder"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <span>Office of the Founder</span>
+                <ArrowRight size={14} />
+              </Link>
+              <Link
+                to="/about/ceo"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <span>Office of the Group CEO</span>
+                <ArrowRight size={14} />
+              </Link>
+              <Link
+                to="/about/leadership"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-brand-gold/40 bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <span>Leadership Directory</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -306,9 +304,9 @@ const Home = () => {
       </section>
 
       {/* =========================================================================
-          03. INSTITUTIONAL OVERVIEW: WHAT IS RASHTRA BHAROSA GROUP?
+          03. INSTITUTIONAL OVERVIEW: WHAT IS RASHTRA BHAROSA GROUP? (Classic Clean Architecture)
           ========================================================================= */}
-      <section className="relative w-full min-h-[85vh] lg:min-h-screen flex items-stretch bg-[#041633] text-white border-b border-white/10 overflow-hidden" id="overview">
+      <section className="relative w-full min-h-[85vh] lg:min-h-screen flex items-stretch bg-[#F8FAFC] text-slate-900 border-b border-slate-200 overflow-hidden" id="overview">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-full">
           
           {/* Left: Editorial Overview Content Container */}
@@ -317,50 +315,49 @@ const Home = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-16 lg:py-24 space-y-8 relative z-20 bg-[#041633] order-2 lg:order-1"
+            className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-16 lg:py-24 space-y-8 relative z-20 bg-white order-2 lg:order-1"
           >
+            {/* Structural Accent Indicator */}
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-6 h-[2px] bg-brand-gold"></span>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#041633]">
+                Group Governance & Charter
+              </span>
+            </div>
+
             {/* Main Headline */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-[1.2]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[#041633] tracking-tight leading-[1.2]">
               An Integrated Industrial Conglomerate Dedicated to <br className="hidden sm:inline" />
-              <strong className="font-bold text-white">Bharat's Self-Reliance</strong>
+              <strong className="font-bold text-[#041633]">Bharat's Self-Reliance</strong>
             </h2>
 
             {/* Editorial Thesis Text */}
-            <div className="space-y-5 text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+            <div className="space-y-5 text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
               <p>
-                Headquartered in Bhubaneswar, Odisha, <strong className="text-white font-medium">Rashtra Bharosa Group</strong> is a diversified multi-sector industrial conglomerate operating across the foundational pillars of the Indian economy: natural resources, heavy civil infrastructure, tertiary healthcare, sovereign artificial intelligence, precision agriculture, sustainable real estate, and strategic growth capital.
+                Headquartered in Bhubaneswar, Odisha, <strong className="text-slate-900 font-semibold">Rashtra Bharosa Group</strong> operates across core industrial sectors essential to national progress: natural resources, heavy civil infrastructure, tertiary healthcare, sovereign artificial intelligence, precision agriculture, sustainable real estate, and strategic growth capital.
               </p>
               <p>
-                Founded by visionary industrialist <strong className="text-white font-medium">Subransu Mohanty</strong>, the Group was established on a fundamental conviction: true national progress requires enduring, long-term capital deployment in productive assets rather than speculative cycles. Every operating subsidiary is governed by a singular mandate—combining operational precision with deep fiduciary responsibility to our people and the nation.
+                Founded by industrialist <strong className="text-slate-900 font-semibold">Subransu Mohanty</strong>, the Group is built on institutional capital discipline: deploying patient capital into real productive infrastructure rather than speculative cycles. Every operating division is governed by operational precision and fiduciary responsibility.
               </p>
-            </div>
-
-            {/* Action Links & Key Badges */}
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <Button asChild className="bg-brand-gold hover:bg-[#c99516] text-[#041633] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] rounded-md shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
-                <Link to="/about">
-                  Discover Group Heritage & Governance <ArrowRight size={15} className="ml-1.5" />
-                </Link>
-              </Button>
             </div>
           </motion.div>
 
-          {/* Right: 100% Full-Bleed Corporate HQ Photo (Zero Margins / Seamless Gradient) */}
+          {/* Right: 100% Full-Bleed Corporate HQ Photo (Zero Margins / Seamless White Blend) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-5 relative min-h-[420px] lg:min-h-full flex items-stretch overflow-hidden bg-[#020B18] order-1 lg:order-2"
+            className="lg:col-span-5 relative min-h-[420px] lg:min-h-full flex items-stretch overflow-hidden bg-slate-100 order-1 lg:order-2 border-l border-slate-200"
           >
             <img
               src={hqImg}
               alt="Rashtra Bharosa Group Corporate Headquarters, Bhubaneswar"
               className="w-full h-full object-cover object-center absolute inset-0"
             />
-            {/* Subtle Gradient Overlays for Seamless Blending */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-transparent to-transparent lg:hidden z-10" />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#041633] hidden lg:block z-10" />
+            {/* Clean Light Vignette for White Integration */}
+            <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent lg:hidden z-10" />
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-white/20 hidden lg:block z-10" />
           </motion.div>
 
         </div>

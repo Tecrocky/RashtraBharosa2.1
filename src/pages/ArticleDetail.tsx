@@ -4,10 +4,12 @@ import { ArrowLeft, Calendar, User, Tag, Share2, Building2, Loader2 } from "luci
 import { initialArticlesData, ArticleItem } from "@/pages/admin/ArticleEditor";
 import { initialNewsData, NewsItem } from "@/pages/admin/NewsEditor";
 import { supabase } from "@/lib/supabase";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import MetaTags from "@/components/MetaTags";
 
 export const ArticleDetail: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const params = useParams<{ slug?: string; id?: string }>();
+  const slug = params.slug || params.id;
 
   // Look in full articles or news locally first
   const [article, setArticle] = useState<ArticleItem | null>(() => {
@@ -112,7 +114,7 @@ export const ArticleDetail: React.FC = () => {
   if (!article && !news) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-        <h2 className="text-2xl font-serif font-bold text-slate-900 mb-2">Article Not Found</h2>
+        <h2 className="text-2xl font-sans font-bold text-slate-900 mb-2">Article Not Found</h2>
         <p className="text-xs text-slate-500 mb-6">The requested publication could not be located in the sovereign archives.</p>
         <Link
           to="/media"
@@ -199,7 +201,7 @@ export const ArticleDetail: React.FC = () => {
         </div>
 
         {/* Headline */}
-        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-slate-950 leading-tight mb-6">
+        <h1 className="text-3xl sm:text-5xl font-sans font-bold text-slate-950 leading-tight mb-6">
           {title}
         </h1>
 
@@ -249,8 +251,8 @@ export const ArticleDetail: React.FC = () => {
 
         {/* Content Body */}
         <div
-          className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:tracking-tight prose-a:text-black prose-img:rounded-2xl"
-          dangerouslySetInnerHTML={{ __html: content }}
+          className="prose prose-slate max-w-none prose-headings:font-sans prose-headings:tracking-tight prose-a:text-black prose-img:rounded-2xl"
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
         />
 
         {/* Tags */}

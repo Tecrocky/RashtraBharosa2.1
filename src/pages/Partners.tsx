@@ -19,7 +19,6 @@ import {
   strategicPartners,
   institutionalPartners,
   projectPartners,
-  whereWeInvested,
   PartnerCardEntity,
 } from "@/data/partnersData";
 import PartnersMarquee from "@/components/PartnersMarquee";
@@ -102,14 +101,7 @@ const Partners: React.FC = () => {
     <div className="min-h-screen bg-[#FDFEFE] text-slate-900 font-sans pb-32">
       {/* 1. Grand Executive Hero Banner with Indian Corporate Partnership Backdrop */}
       <section className="relative pt-36 sm:pt-44 pb-12 lg:pt-48 lg:pb-16 overflow-hidden flex items-end min-h-[420px] lg:min-h-[460px] bg-[#041633]">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=2000&q=80"
-            alt="Indian Corporate Strategic Alliances and Joint Ventures"
-            className="w-full h-full object-cover object-center scale-105"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#041633] via-[#041633]/85 to-[#041633]/60 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030F24] via-[#041633] to-[#041633] z-0 pointer-events-none"></div>
 
         <div className="w-full max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12 relative z-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -292,91 +284,6 @@ const Partners: React.FC = () => {
             {projectPartners.map((item) =>
               renderLandscapeCard(item, "border-slate-800", "bg-slate-100", "text-slate-800")
             )}
-          </div>
-        </section>
-
-
-        {/* =========================================================================
-            SECTION 4: WHERE WE INVESTED (SAESHA INDUSTRIAL ENTERPRISES)
-            ========================================================================= */}
-        <section className="space-y-4 pt-4 border-t border-slate-200">
-          <div className="border-b border-slate-200 pb-3">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-1 bg-purple-700"></span>
-              <span className="text-[11px] font-bold text-purple-700 uppercase tracking-widest">
-                Section 04 • Portfolio Investment
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1">
-              Where We Invested
-            </h2>
-          </div>
-
-          {/* Single Dedicated Feature Card in Landscape Format */}
-          <div className="bg-white border border-slate-200 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            {/* Left: Full Color Logo & Core Positioning */}
-            <div className="md:col-span-4 space-y-3 border-b md:border-b-0 md:border-r border-slate-100 pb-5 md:pb-0 md:pr-6">
-              <div className="h-12 w-full flex items-center justify-start">
-                <img
-                  src={whereWeInvested.logo}
-                  alt={whereWeInvested.name}
-                  className="max-h-10 max-w-[220px] object-contain"
-                />
-              </div>
-
-              <div>
-                <h3 className="text-base font-bold text-slate-900 leading-snug">
-                  {whereWeInvested.name}
-                </h3>
-                <span className="text-xs font-semibold text-[#D9961A] italic block mt-0.5">
-                  "{whereWeInvested.tagline}"
-                </span>
-                <span className="text-[11px] font-medium text-slate-500 block mt-0.5">
-                  {whereWeInvested.corePositioning}
-                </span>
-              </div>
-
-              <div className="p-2.5 bg-purple-50/70 border-l-2 border-purple-800 text-[11px]">
-                <span className="text-[9px] font-bold uppercase text-purple-900 block">
-                  Associated With:
-                </span>
-                <strong className="text-purple-950 font-bold text-xs">{whereWeInvested.associatedWith}</strong>
-              </div>
-            </div>
-
-            {/* Right: What We Do & Partnership Nature */}
-            <div className="md:col-span-8 space-y-4">
-              <div className="inline-block px-2.5 py-1 text-[10px] font-bold bg-purple-50 text-purple-900 border border-purple-200 uppercase tracking-wider">
-                {whereWeInvested.investmentType}
-              </div>
-
-              <div className="space-y-1 text-xs">
-                <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
-                  Scope of Venture & Investment:
-                </span>
-                <p className="text-slate-700 leading-relaxed text-xs sm:text-sm">
-                  {whereWeInvested.whatWeDo}
-                </p>
-              </div>
-
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-3">
-                <span className="text-[11px]">Investment Model: <strong>Promoter-Led Seed & Equity Participation</strong></span>
-                <div className="flex items-center gap-3">
-                  {whereWeInvested.website && (
-                    <a
-                      href={whereWeInvested.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-900 text-white hover:bg-purple-800 text-[11px] font-semibold tracking-wide transition-colors"
-                    >
-                      Visit Official Website
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                  <span className="font-semibold text-purple-950 uppercase text-[10px]">Active Portfolio Investment</span>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 

@@ -147,7 +147,7 @@ export const AdminLogin: React.FC = () => {
               <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-neutral-400 font-semibold mb-1">
                 Rashtra Bharosa Group
               </p>
-              <h1 className="text-2xl font-serif font-bold text-black tracking-tight">
+              <h1 className="text-2xl font-sans font-bold text-black tracking-tight">
                 RashBhar Admin
               </h1>
               <p className="text-xs text-neutral-500 mt-1 font-sans">

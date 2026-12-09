@@ -39,7 +39,7 @@ const InvestmentsCEO: React.FC = () => {
         <div className="max-w-[1500px] w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
           <div className="max-w-5xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-black/50 text-brand-gold border border-white/20 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
               <span>Office of the Chief Executive Officer</span>
             </div>
             

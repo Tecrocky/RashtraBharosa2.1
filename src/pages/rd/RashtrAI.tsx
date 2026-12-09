@@ -35,7 +35,7 @@ const RashtrAI: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
             Sovereign R&D Venture • RashBhar Technology
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light text-[#041633] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light text-[#041633] tracking-tight">
             <strong className="font-semibold">RashtrAI</strong> Industrial AI & Autonomous Agent Platform
           </h1>
           <p className="text-sm sm:text-base lg:text-lg font-medium text-slate-600 uppercase tracking-[0.14em]">
@@ -57,15 +57,15 @@ const RashtrAI: React.FC = () => {
         </div>
 
         {/* Full-Width Lead Editorial Pull-Quote */}
-        <blockquote className="w-full font-serif italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
+        <blockquote className="w-full font-sans italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
           “True technological sovereignty begins when an enterprise’s critical intelligence, sensor data, and operational algorithms remain entirely within national borders.”
         </blockquote>
 
-        {/* Full-Width Narrative Chapter 1 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 01</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               The Sovereign Data Imperative
             </h3>
           </div>
@@ -80,11 +80,11 @@ const RashtrAI: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 2 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 02</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               Agentic Orchestration Across Seven Operating Verticals
             </h3>
           </div>
@@ -99,11 +99,11 @@ const RashtrAI: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 3 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
             <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 03</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               Deterministic Verification & Enterprise Scalability
             </h3>
           </div>

@@ -34,7 +34,9 @@ import {
   IndianRupee,
   RefreshCw,
   GraduationCap,
+  Eye,
 } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png";
 import odishaHeroVideo from "@/assets/VIDEOS/odisha-hero.mp4";
@@ -162,72 +164,8 @@ const Careers: React.FC = () => {
     return saved ? JSON.parse(saved) : initialCandidateApplications;
   });
 
-  // Sync candidate applications from Supabase cloud
-  useEffect(() => {
-    const fetchCloudApplications = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("candidate_applications")
-          .select("*")
-          .order("created_at", { ascending: false });
-
-        if (!error && Array.isArray(data) && data.length > 0) {
-          const mapped: CandidateApplication[] = data.map((d: any) => ({
-            applicationId: d.application_id,
-            jobCode: d.job_code || "RBG-GEN",
-            jobTitle: d.job_title || "Executive Role",
-            vertical: d.vertical || "General Operations",
-            fullName: d.full_name,
-            email: d.email,
-            phone: d.phone,
-            location: d.location || "Bhubaneswar",
-            education: d.education || "Graduate",
-            specialization: d.specialization || "General",
-            experienceYears: d.experience_years || "3-5",
-            currentCompany: d.current_company || "N/A",
-            currentDesignation: d.current_designation || "Applicant",
-            currentCTC: d.current_ctc || "Negotiable",
-            expectedCTC: d.expected_ctc || "Negotiable",
-            noticePeriod: d.notice_period || "30 Days",
-            linkedinUrl: d.linkedin_url || "",
-            resumeFileName: d.resume_file_name || "Application.pdf",
-            resumeFileSize: "1.2 MB",
-            resumeUploadTime: "Cloud Vault Verified",
-            resumeDocRef: d.resume_doc_ref || d.application_id,
-            coverNote: d.cover_note || "",
-            appliedDate: d.applied_date || new Date().toISOString().split("T")[0],
-            currentStage: (d.current_stage || 1) as 1 | 2 | 3 | 4 | 5,
-            status: d.status || "Application Received & Vaulted",
-            statusColor: "blue",
-            remarks: d.remarks || "Application vaulted.",
-            assignedRecruiter: {
-              name: "Talent Acquisition Directorate",
-              title: "Senior HR Officer",
-              email: "careers@rashtrabharosagroup.com",
-              phone: "+91 11 6927 0434",
-              office: "Corporate HQ, Bhubaneswar",
-            },
-            timeline: Array.isArray(d.timeline) ? d.timeline : [
-              {
-                stageNumber: 1,
-                title: "Application Received & Vaulted",
-                date: d.applied_date || "Today",
-                description: "Application successfully submitted and encrypted in talent vault.",
-                completed: true,
-                current: true,
-              }
-            ],
-            queries: Array.isArray(d.queries) ? d.queries : [],
-          }));
-          setApplications(mapped);
-          localStorage.setItem("rbg_career_applications", JSON.stringify(mapped));
-        }
-      } catch (err) {
-        console.warn("Cloud applications lookup note:", err);
-      }
-    };
-    fetchCloudApplications();
-  }, []);
+  // Security: Public pages never bulk-fetch candidate_applications PII from Supabase;
+  // full applicant records are restricted to authenticated HR/Admin dashboards via RLS.
 
   // 3 Core Active Tabs: 'positions' | 'apply' | 'track'
   const [activeTab, setActiveTab] = useState<"positions" | "apply" | "track">(() => {
@@ -604,7 +542,7 @@ const Careers: React.FC = () => {
       <section className="relative pt-36 sm:pt-44 pb-12 lg:pt-48 lg:pb-16 overflow-hidden flex items-end min-h-[420px] lg:min-h-[460px] bg-[#041633]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1758691736975-9f7f643d178e?auto=format&fit=crop&w=2000&q=80"
+            src="/assets/hq.webp"
             alt="Indian Corporate Professionals at Rashtra Bharosa Group"
             className="w-full h-full object-cover object-center scale-105"
           />
@@ -1384,7 +1322,7 @@ const Careers: React.FC = () => {
 
                 {/* Scheduled Interviews Box (If active) */}
                 {trackedApp.interviews && trackedApp.interviews.length > 0 && (
-                  <div className="relative z-10 p-5 rounded-2xl bg-gradient-to-r from-purple-50/90 via-indigo-50/50 to-white/90 border border-purple-200/80 space-y-3 text-xs shadow-xs">
+                  <div className="relative z-10 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs shadow-xs">
                     <div className="flex items-center justify-between border-b border-purple-200/60 pb-2.5">
                       <span className="font-bold text-purple-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                         <Calendar className="w-4 h-4 text-purple-700" />

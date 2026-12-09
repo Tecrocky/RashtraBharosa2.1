@@ -312,7 +312,7 @@ export const NewsEditor: React.FC<NewsEditorProps> = ({
             <span className="px-2.5 py-1 rounded-full bg-neutral-100 text-xs font-mono font-bold uppercase text-neutral-700">
               {category}
             </span>
-            <h1 className="text-3xl font-serif font-bold text-neutral-900">{title || "Untitled"}</h1>
+            <h1 className="text-3xl font-sans font-bold text-neutral-900">{title || "Untitled"}</h1>
             <p className="text-xs text-neutral-500 font-mono">{date} • {relatedBusiness}</p>
             {featuredImage && (
               <img src={featuredImage} alt={title} className="w-full rounded-2xl max-h-96 object-cover" />

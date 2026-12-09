@@ -70,6 +70,7 @@ import logo from "@/assets/logo.png";
 import tendersHeroVideo from "@/assets/VIDEOS/Tenders & Opportunities.mp4";
 import { generateReferenceId, dispatchConfirmationNotification, lookupUnifiedTracking } from "@/lib/trackingService";
 import { supabase } from "@/lib/supabase";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import MetaTags from "@/components/MetaTags";
 
 // Helper to strip HTML tags for plain-text cards/previews
@@ -166,48 +167,7 @@ const Tenders: React.FC = () => {
     return saved ? JSON.parse(saved) : initialSuppliers;
   });
 
-  // Sync Supabase Registered Organizations on mount
-  useEffect(() => {
-    const fetchCloudSuppliers = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("suppliers")
-          .select("*")
-          .order("created_at", { ascending: false });
-
-        if (!error && data && data.length > 0) {
-          const mapped: SupplierProfile[] = data.map((d: any) => ({
-            supplierId: d.supplier_id || d.id,
-            companyName: d.company_name,
-            gstin: d.gstin,
-            panNumber: d.pan_number,
-            contactPerson: d.contact_person,
-            email: d.email,
-            phone: d.phone,
-            address: d.address,
-            state: d.state,
-            businessCategory: d.business_category,
-            isMsme: d.is_msme,
-            registrationDate: d.registration_date || new Date(d.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-            verificationStatus: (d.verification_status as any) || "Verified",
-          }));
-
-          const local: SupplierProfile[] = JSON.parse(localStorage.getItem("rbg_suppliers_data") || "[]");
-          const map = new Map<string, SupplierProfile>();
-          [...mapped, ...local].forEach((s) => {
-            if (s.supplierId) map.set(s.supplierId.toUpperCase(), s);
-          });
-          const merged = Array.from(map.values());
-          setSuppliers(merged);
-          localStorage.setItem("rbg_suppliers_data", JSON.stringify(merged));
-        }
-      } catch (err) {
-        console.warn("Supabase suppliers sync notice:", err);
-      }
-    };
-
-    fetchCloudSuppliers();
-  }, []);
+  // Security: Public tender pages never bulk-fetch the full suppliers PII directory (PAN/GSTIN/emails).
 
   const [applications, setApplications] = useState<TenderApplication[]>(() => {
     const saved = localStorage.getItem("rbg_applications_data");
@@ -1071,7 +1031,7 @@ const Tenders: React.FC = () => {
       <section className="relative pt-36 sm:pt-44 pb-12 lg:pt-48 lg:pb-16 overflow-hidden flex items-end min-h-[420px] lg:min-h-[460px] bg-[#041633]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1742203102929-f2810971a534?auto=format&fit=crop&w=2000&q=80"
+            src="/assets/mining.webp"
             alt="Indian Procurement, Supply Chain and Industrial Tenders"
             className="w-full h-full object-cover object-center scale-105"
           />
@@ -3692,7 +3652,7 @@ const Tenders: React.FC = () => {
               {hasHtmlTags(selectedTenderForModal.scopeSummary || "") ? (
                 <div
                   className="prose prose-sm max-w-none text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100"
-                  dangerouslySetInnerHTML={{ __html: selectedTenderForModal.scopeSummary }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(selectedTenderForModal.scopeSummary) }}
                 />
               ) : (
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">

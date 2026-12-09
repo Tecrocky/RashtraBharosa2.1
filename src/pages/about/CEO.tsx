@@ -4,7 +4,7 @@ import MetaTags from "@/components/MetaTags";
 
 // Master Video & Assets
 import odishaHeroVideo from "@/assets/VIDEOS/odisha-hero.mp4";
-import ceoImg from "@/assets/leadership/group/Prinseesh-abt.jpeg";
+import ceoImg from "@/assets/leadership/group/Prinseesh-abt.webp";
 import ceoSignImg from "@/assets/sign/ceo-sign.png";
 
 const CEO: React.FC = () => {
@@ -44,7 +44,7 @@ const CEO: React.FC = () => {
                 Office of the Group CEO
               </span>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-light tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-light tracking-tight text-white leading-tight">
               <strong className="font-semibold text-white">Prinseesh Yashraj Pratap</strong>
             </h1>
             <p className="text-sm sm:text-base font-medium text-slate-200 uppercase tracking-[0.16em]">
@@ -73,7 +73,7 @@ const CEO: React.FC = () => {
             <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
               Executive Command & Operations
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium text-[#041633]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium text-[#041633]">
               Prinseesh Yashraj Pratap
             </h2>
             <p className="text-sm sm:text-base text-slate-500 uppercase tracking-[0.16em]">
@@ -83,15 +83,15 @@ const CEO: React.FC = () => {
         </div>
 
         {/* Full-Width Lead Editorial Pull-Quote */}
-        <blockquote className="w-full font-serif italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
+        <blockquote className="w-full font-sans italic text-2xl sm:text-3xl lg:text-4xl text-slate-800 leading-relaxed text-center py-10 border-y border-slate-200">
           “Ambition without structured operational execution is merely expensive stationery. Our responsibility is converting grand long-term vision into measurable, high-assurance industrial outcomes.”
         </blockquote>
 
-        {/* Full-Width Narrative Chapter 1 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed">
           <div className="space-y-1">
-            <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 01</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <span className="text-xs sm:text-sm font-semibold text-brand-gold uppercase tracking-[0.2em]">Operational Mandate</span>
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               Leading the Group as One Integrated Ecosystem
             </h3>
           </div>
@@ -103,11 +103,11 @@ const CEO: React.FC = () => {
           </p>
         </article>
 
-        {/* Full-Width Narrative Chapter 2 */}
+        
         <article className="w-full space-y-6 text-slate-700 text-base sm:text-lg lg:text-xl leading-relaxed pt-12 border-t border-slate-200">
           <div className="space-y-1">
-            <span className="text-xs sm:text-sm font-mono font-bold text-brand-gold uppercase tracking-widest">Chapter 02</span>
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#041633] font-normal">
+            <span className="text-xs sm:text-sm font-semibold text-brand-gold uppercase tracking-[0.2em]">Strategic Governance</span>
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-sans text-[#041633] font-normal">
               The Triad of Command: Vision, Execution & Institution
             </h3>
           </div>
@@ -128,7 +128,7 @@ const CEO: React.FC = () => {
               className="h-14 w-auto object-contain mix-blend-multiply opacity-90"
             />
             <div>
-              <div className="font-serif font-semibold text-xl text-[#041633]">Prinseesh Yashraj Pratap</div>
+              <div className="font-sans font-semibold text-xl text-[#041633]">Prinseesh Yashraj Pratap</div>
               <div className="text-xs sm:text-sm text-slate-500 uppercase tracking-wider">Group Chief Executive Officer • Rashtra Bharosa Group</div>
             </div>
           </div>
